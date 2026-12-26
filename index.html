@@ -60,47 +60,46 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>✨ Mera <span class="yr">2027</span> ✨</h1>
-  <p class="sub" id="subText">Numerology se jaano tumhara saal kaisa hoga!</p>
+  <h1>✨ मेरा <span class="yr">2027</span> ✨</h1>
+  <p class="sub" id="subText">अंक ज्योतिष से जानो तुम्हारा साल कैसा होगा!</p>
 
   <div class="card" id="heroCard" role="button" tabindex="0"
        style="cursor:pointer;padding:34px 18px;background:linear-gradient(160deg,#ffffff26,#ffffff10)">
     <div style="font-size:56px">🔮</div>
     <div style="font-size:27px;font-weight:900;line-height:1.25;margin:10px 0 6px">
       What is there for you in 2027?</div>
-    <div style="opacity:.92">2027 mein tumhare liye kya hai?<br>Naam aur janm tithi se jaano ✨</div>
-    <button class="bigBtn" style="pointer-events:none">👉 Yahan Tap Karo</button>
+    <div style="opacity:.92">2027 में तुम्हारे लिए क्या है?<br>नाम और जन्म तिथि से जानो ✨</div>
+    <button class="bigBtn" style="pointer-events:none">👉 यहाँ टैप करो</button>
   </div>
 
   <a href="kundli.html" style="text-decoration:none;color:inherit">
   <div class="card" style="margin-top:14px;padding:22px 18px">
     <div style="font-size:44px">🪐</div>
-    <div style="font-size:23px;font-weight:900;margin:6px 0">Meri Kundli 2027</div>
-    <div style="opacity:.92">Tumhare grah 2027 ke baare mein kya kehte hain?</div>
+    <div style="font-size:23px;font-weight:900;margin:6px 0">मेरी कुण्डली 2027</div>
+    <div style="opacity:.92">तुम्हारे ग्रह 2027 के बारे में क्या कहते हैं?</div>
   </div></a>
 
   <div class="card" id="formCard" style="display:none">
-    <label for="name" id="nameLabel">Tumhara naam</label>
+    <label for="name" id="nameLabel">तुम्हारा नाम</label>
     <input id="name" type="text" placeholder="Mohit Ranjan" autocomplete="name">
-    <label for="dob" id="dobLabel">Janm tithi (date of birth)</label>
+    <label for="dob" id="dobLabel">जन्म तिथि</label>
     <input id="dob" type="date">
-    <button class="bigBtn" id="goBtn">🔮 Mera 2027 Batao</button>
+    <button class="bigBtn" id="goBtn">🔮 मेरा 2027 बताओ</button>
   </div>
 
   <div id="result">
     <div id="shareCard"></div>
     <div class="btnRow">
-      <button id="fbBtn">Facebook par share</button>
+      <button id="fbBtn">Facebook पर शेयर</button>
       <button id="shareBtn">WhatsApp / Share</button>
     </div>
-    <button id="dlBtn">⬇️ Card photo download karo</button>
+    <button id="dlBtn">⬇️ कार्ड फोटो डाउनलोड करो</button>
   </div>
 
   <p class="note" style="font-size:15px;opacity:1">
-    🍽️ Saal ki shuruaat meethi karo — <a href="https://rakshitranjansingh.github.io/Foodclash/"
-    style="color:#ffd60a;font-weight:900">Foodclash game khelo</a> (muft hai!)</p>
-  <p class="note">Ye sirf manoranjan ke liye hai — numerology ek prachin vishwas hai,
-  bhavishya tumhare karmon se banta hai. Mehnat karo, 2027 tumhara hoga! 💪</p>
+    🍽️ साल की शुरुआत मीठी करो — <a href="https://rakshitranjansingh.github.io/Foodclash/"
+    style="color:#ffd60a;font-weight:900">Foodclash गेम खेलो</a> (मुफ़्त है!)</p>
+  <p class="note">ये सिर्फ़ मनोरंजन के लिए है — अंक ज्योतिष एक प्राचीन विश्वास है, भविष्य तुम्हारे कर्मों से बनता है। मेहनत करो, 2027 तुम्हारा होगा! 💪</p>
   <div id="langBar">
     <button id="langHi">हिंदी</button>
     <button id="langEn">English</button>
@@ -113,72 +112,72 @@ const $=id=>document.getElementById(id);
 const reduce=n=>{ while(n>9 && n!==11 && n!==22) n=String(n).split("").reduce((a,c)=>a+ +c,0); return n; };
 const LETTER={a:1,b:2,c:3,d:4,e:5,f:6,g:7,h:8,i:9,j:1,k:2,l:3,m:4,n:5,o:6,p:7,q:8,r:9,s:1,t:2,u:3,v:4,w:5,x:6,y:7,z:8};
 const THEMES={
- 1:{theme:"Nayi Shuruaat ka Saal 🚀",line:"2027 mein tum leader banke ubhroge. Jo kaam saalon se soch rahe the, uski neev isi saal padegi.",
-    career:"Nayi zimmedari ya nayi shuruaat ka yog hai. Pehla kadam tumhe hi uthana hoga.",
-    money:"Aamdani ke naye raaste khulenge, lekin pehle 3 mahine kharch sambhal ke.",
-    love:"Rishte mein tumhari baat ko mahatva milega. Ahankar se bacho.",
-    health:"Energy bharpur rahegi. Neend poori karo, bas yahi dawa hai.",
-    color:"Narangi 🧡",food:"Aloo Paratha",month:"March aur November"},
- 2:{theme:"Sabr aur Santulan ka Saal 🌙",line:"2027 tumhe sikhaega ki har cheez ka sahi samay hota hai. Partnership aur team work se jeet milegi.",
-    career:"Akele se zyada saath milkar kaam banege. Ek purana dost kaam aayega.",
-    money:"Dheere-dheere bachat badhegi. Udhaar dene se bacho.",
-    love:"Pyaar mein gehraai aayegi. Sunna seekho, rishte khud sudhrenge.",
-    health:"Man shaant rakhna sabse badi sehat hai. Dhyaan/meditation fayda dega.",
-    color:"Safed 🤍",food:"Idli Sambar",month:"February aur October"},
- 3:{theme:"Naam aur Pehchan ka Saal 🌟",line:"2027 mein tumhari awaaz suni jayegi. Creative kaam, bolna, likhna — jahan khade hoge, chamkoge.",
-    career:"Promotion ya pehchan ka yog hai. Apna kaam dikhao, chhupao mat.",
-    money:"Kharch bhi hoga, kamai bhi. Dikhave par paisa mat udao.",
-    love:"Hansmukh swabhav sabko kheenchega. Naye log jeevan mein aayenge.",
-    health:"Pet ka dhyaan rakho, bahar ka khana kam karo.",
-    color:"Peela 💛",food:"Jalebi",month:"April aur December"},
- 4:{theme:"Mehnat ka Phal Wala Saal 🧱",line:"2027 neev mazboot karne ka saal hai. Jo mehnat ab karoge, wo saalon tak kaam aayegi.",
-    career:"System aur discipline se safalta milegi. Shortcut se bacho.",
-    money:"Ghar, zameen ya lambi bachat ke liye shubh saal hai.",
-    love:"Rishta zimmedari se gehra hoga. Waqt dena hi pyaar hai.",
-    health:"Kamar aur ghutno ka dhyaan rakho. Roz chalna aadat banao.",
-    color:"Hara 💚",food:"Dal Bati",month:"January aur September"},
- 5:{theme:"Badlav aur Safar ka Saal ✈️",line:"2027 mein zindagi karvat legi — nayi jagah, naya kaam ya naya safar. Badlav se darna mat, wahi tumhari jeet hai.",
-    career:"Job badlav ya transfer ka yog hai. Risk soch-samajh kar lo.",
-    money:"Paisa aayega-jayega. Ek hissa alag bacha kar rakho.",
-    love:"Romance mein romanch hoga. Ek dusre ko azaadi do.",
-    health:"Safar mein khana-peena sambhalo. Paani zyada piyo.",
-    color:"Neela 💙",food:"Vada Pav",month:"May aur August"},
- 6:{theme:"Parivaar aur Pyaar ka Saal ❤️",line:"2027 ghar-parivaar ke naam rahega. Rishte judenge, ghar mein khushiyan aayengi.",
-    career:"Kaam mein sthirta aayegi. Logo ki madad karne se naam hoga.",
-    money:"Ghar par kharch hoga lekin shubh hoga. Lakshmi ka vaas rahega.",
-    love:"Shaadi ya rishte pakke hone ka yog hai. Dil ki suno.",
-    health:"Meetha kam, neend zyada. Sehat sudhregi.",
-    color:"Gulabi 🩷",food:"Gulab Jamun",month:"June aur November"},
- 7:{theme:"Gyaan aur Khoj ka Saal 🔍",line:"2027 andar ki yatra ka saal hai. Nayi skill, naya gyaan tumhe sabse alag khada karega.",
-    career:"Seekhne par dhyaan do, paisa khud peeche aayega. Research wala kaam phal dega.",
-    money:"Soch-samajh kar nivesh karo. Jaldbazi mein nuksaan hai.",
-    love:"Akele waqt ki zarurat padegi, saathi ko samjhao, ladho mat.",
-    health:"Aankhon aur neend ka dhyaan rakho. Screen kam karo.",
-    color:"Baingani 💜",food:"Filter Coffee",month:"July aur October"},
- 8:{theme:"Paisa aur Power ka Saal 💰",line:"2027 karm ka hisaab wala saal hai — jitni mehnat ki hai, utna phal milega. Bade faisle isi saal honge.",
-    career:"Badi zimmedari aur bada pad mil sakta hai. Imandari hi taakat hai.",
-    money:"Aamdani mein bada uchhaal sambhav hai. Tax/kagaz sambhal ke rakho.",
-    love:"Kaam ke beech parivaar ko waqt do, yahi santulan hai.",
-    health:"Thakan ko nazarandaz mat karo. Hafta mein ek din aaram pakka.",
-    color:"Kala / Gehra Neela 🖤",food:"Butter Chicken",month:"August aur January"},
- 9:{theme:"Poornata aur Nayi Udaan ka Saal 🕊️",line:"2027 ek adhyay band karke naya kholne ka saal hai. Purana bojh chhodo, halke hokar udo.",
-    career:"Purana kaam samaapt hokar nayi disha milegi. Seva bhav se naam hoga.",
-    money:"Purana udhaar ya atka paisa wapas mil sakta hai.",
-    love:"Maaf karna seekho, rishte halke aur meethe honge.",
-    health:"Purani takleef se rahat milegi. Yoga fayda dega.",
-    color:"Laal ❤️",food:"Litti Chokha",month:"September aur March"},
- 11:{theme:"Master Number — Prerna ka Saal ✨",line:"Tumhara number master number hai! 2027 mein tum dusron ke liye prerna banoge. Antargyaan par bharosa rakho.",
-    career:"Nayi soch wala kaam tumhe sabse aage le jayega.",
-    money:"Achanak labh ka yog hai, lekin dikhava mat karo.",
-    love:"Dil ka rishta gehra hoga. Bhavnaon ko shabd do.",
-    health:"Man ki shaanti hi sehat hai. Prakriti ke paas waqt bitao.",
-    color:"Chandi / Safed 🤍",food:"Mishti Doi",month:"February aur November"},
- 22:{theme:"Master Builder ka Saal 🏛️",line:"Tum sapne ko haqeeqat banane walon mein se ho. 2027 mein bada kaam khada hoga — bas dhairya rakho.",
-    career:"Bada project ya business ki neev padegi. Team banao.",
-    money:"Lambi yojana se bada paisa banega. Chhote lalach se bacho.",
-    love:"Saathi tumhara sabse bada sahara banega.",
-    health:"Shareer ko mandir samjho — khana, neend, vyayam teeno.",
-    color:"Sunehra 💛",food:"Dal Makhani",month:"April aur October"},
+ 1:{theme:"नयी शुरुआत का साल 🚀",line:"2027 में तुम नेता बनकर उभरोगे। जो काम सालों से सोच रहे थे, उसकी नींव इसी साल पड़ेगी।",
+    career:"नयी ज़िम्मेदारी या नयी शुरुआत का योग है। पहला कदम तुम्हें ही उठाना होगा।",
+    money:"आमदनी के नये रास्ते खुलेंगे, लेकिन पहले 3 महीने खर्च सँभाल के।",
+    love:"रिश्ते में तुम्हारी बात को महत्व मिलेगा। अहंकार से बचो।",
+    health:"ऊर्जा भरपूर रहेगी। नींद पूरी करो, बस यही दवा है।",
+    color:"नारंगी 🧡",food:"आलू पराठा",month:"मार्च और नवंबर"},
+ 2:{theme:"सब्र और संतुलन का साल 🌙",line:"2027 तुम्हें सिखाएगा कि हर चीज़ का सही समय होता है। साझेदारी और टीम वर्क से जीत मिलेगी।",
+    career:"अकेले से ज़्यादा साथ मिलकर काम बनेंगे। एक पुराना दोस्त काम आएगा।",
+    money:"धीरे-धीरे बचत बढ़ेगी। उधार देने से बचो।",
+    love:"प्यार में गहराई आएगी। सुनना सीखो, रिश्ते ख़ुद सुधरेंगे।",
+    health:"मन शांत रखना सबसे बड़ी सेहत है। ध्यान से फ़ायदा होगा।",
+    color:"सफ़ेद 🤍",food:"इडली सांभर",month:"फ़रवरी और अक्टूबर"},
+ 3:{theme:"नाम और पहचान का साल 🌟",line:"2027 में तुम्हारी आवाज़ सुनी जाएगी। रचनात्मक काम, बोलना, लिखना — जहाँ खड़े होगे, चमकोगे।",
+    career:"तरक्की या पहचान का योग है। अपना काम दिखाओ, छुपाओ मत।",
+    money:"खर्च भी होगा, कमाई भी। दिखावे पर पैसा मत उड़ाओ।",
+    love:"हँसमुख स्वभाव सबको खींचेगा। नये लोग जीवन में आएँगे।",
+    health:"पेट का ध्यान रखो, बाहर का खाना कम करो।",
+    color:"पीला 💛",food:"जलेबी",month:"अप्रैल और दिसंबर"},
+ 4:{theme:"मेहनत का फल वाला साल 🧱",line:"2027 नींव मज़बूत करने का साल है। जो मेहनत अब करोगे, वो सालों तक काम आएगी।",
+    career:"व्यवस्था और अनुशासन से सफलता मिलेगी। शॉर्टकट से बचो।",
+    money:"घर, ज़मीन या लंबी बचत के लिए शुभ साल है।",
+    love:"रिश्ता ज़िम्मेदारी से गहरा होगा। समय देना ही प्यार है।",
+    health:"कमर और घुटनों का ध्यान रखो। रोज़ चलना आदत बनाओ।",
+    color:"हरा 💚",food:"दाल बाटी",month:"जनवरी और सितंबर"},
+ 5:{theme:"बदलाव और सफ़र का साल ✈️",line:"2027 में ज़िंदगी करवट लेगी — नयी जगह, नया काम या नया सफ़र। बदलाव से डरना मत, वही तुम्हारी जीत है।",
+    career:"नौकरी बदलाव या तबादले का योग है। जोखिम सोच-समझकर लो।",
+    money:"पैसा आएगा-जाएगा। एक हिस्सा अलग बचाकर रखो।",
+    love:"प्यार में रोमांच होगा। एक-दूसरे को आज़ादी दो।",
+    health:"सफ़र में खाना-पीना सँभालो। पानी ज़्यादा पियो।",
+    color:"नीला 💙",food:"वड़ा पाव",month:"मई और अगस्त"},
+ 6:{theme:"परिवार और प्यार का साल ❤️",line:"2027 घर-परिवार के नाम रहेगा। रिश्ते जुड़ेंगे, घर में खुशियाँ आएँगी।",
+    career:"काम में स्थिरता आएगी। लोगों की मदद करने से नाम होगा।",
+    money:"घर पर खर्च होगा लेकिन शुभ होगा। लक्ष्मी का वास रहेगा।",
+    love:"शादी या रिश्ते पक्के होने का योग है। दिल की सुनो।",
+    health:"मीठा कम, नींद ज़्यादा। सेहत सुधरेगी।",
+    color:"गुलाबी 🩷",food:"गुलाब जामुन",month:"जून और नवंबर"},
+ 7:{theme:"ज्ञान और खोज का साल 🔍",line:"2027 अंदर की यात्रा का साल है। नयी कला, नया ज्ञान तुम्हें सबसे अलग खड़ा करेगा।",
+    career:"सीखने पर ध्यान दो, पैसा ख़ुद पीछे आएगा। शोध वाला काम फल देगा।",
+    money:"सोच-समझकर निवेश करो। जल्दबाज़ी में नुकसान है।",
+    love:"अकेले समय की ज़रूरत पड़ेगी, साथी को समझाओ, लड़ो मत।",
+    health:"आँखों और नींद का ध्यान रखो। स्क्रीन कम करो।",
+    color:"बैंगनी 💜",food:"फ़िल्टर कॉफ़ी",month:"जुलाई और अक्टूबर"},
+ 8:{theme:"पैसा और ताक़त का साल 💰",line:"2027 कर्म का हिसाब वाला साल है — जितनी मेहनत की है, उतना फल मिलेगा। बड़े फैसले इसी साल होंगे।",
+    career:"बड़ी ज़िम्मेदारी और बड़ा पद मिल सकता है। ईमानदारी ही ताक़त है।",
+    money:"आमदनी में बड़ा उछाल संभव है। टैक्स/काग़ज़ सँभाल के रखो।",
+    love:"काम के बीच परिवार को समय दो, यही संतुलन है।",
+    health:"थकान को नज़रअंदाज़ मत करो। हफ़्ते में एक दिन आराम पक्का।",
+    color:"काला / गहरा नीला 🖤",food:"बटर चिकन",month:"अगस्त और जनवरी"},
+ 9:{theme:"पूर्णता और नयी उड़ान का साल 🕊️",line:"2027 एक अध्याय बंद करके नया खोलने का साल है। पुराना बोझ छोड़ो, हल्के होकर उड़ो।",
+    career:"पुराना काम समाप्त होकर नयी दिशा मिलेगी। सेवा भाव से नाम होगा।",
+    money:"पुराना उधार या अटका पैसा वापस मिल सकता है।",
+    love:"माफ़ करना सीखो, रिश्ते हल्के और मीठे होंगे।",
+    health:"पुरानी तकलीफ़ से राहत मिलेगी। योगा फ़ायदा देगा।",
+    color:"लाल ❤️",food:"लिट्टी चोखा",month:"सितंबर और मार्च"},
+ 11:{theme:"मास्टर नंबर — प्रेरणा का साल ✨",line:"तुम्हारा नंबर मास्टर नंबर है! 2027 में तुम दूसरों के लिए प्रेरणा बनोगे। अंतर्ज्ञान पर भरोसा रखो।",
+    career:"नयी सोच वाला काम तुम्हें सबसे आगे ले जाएगा।",
+    money:"अचानक लाभ का योग है, लेकिन दिखावा मत करो।",
+    love:"दिल का रिश्ता गहरा होगा। भावनाओं को शब्द दो।",
+    health:"मन की शांति ही सेहत है। प्रकृति के पास समय बिताओ।",
+    color:"चाँदी / सफ़ेद 🤍",food:"मिष्टी दोई",month:"फ़रवरी और नवंबर"},
+ 22:{theme:"मास्टर बिल्डर का साल 🏛️",line:"तुम सपने को हक़ीक़त बनाने वालों में से हो। 2027 में बड़ा काम खड़ा होगा — बस धैर्य रखो।",
+    career:"बड़े प्रोजेक्ट या व्यापार की नींव पड़ेगी। टीम बनाओ।",
+    money:"लंबी योजना से बड़ा पैसा बनेगा। छोटे लालच से बचो।",
+    love:"साथी तुम्हारा सबसे बड़ा सहारा बनेगा।",
+    health:"शरीर को मंदिर समझो — खाना, नींद, व्यायाम तीनों।",
+    color:"सुनहरा 💛",food:"दाल मखनी",month:"अप्रैल और अक्टूबर"},
 };
 
 const THEMES_EN={
@@ -251,13 +250,13 @@ const THEMES_EN={
 };
 let lang = localStorage.getItem("merasaalLang") || "hi";
 const STR={
- hi:{sub:"Numerology se jaano tumhara saal kaisa hoga!",name:"Tumhara naam",dob:"Janm tithi (date of birth)",
-     go:"🔮 Mera 2027 Batao",career:"💼 Career",money:"💰 Paisa",love:"❤️ Pyaar / Parivaar",health:"🌿 Sehat",
-     color:"🎨 Lucky Colour",food:"🍽️ Lucky Food",months:"Shubh mahine",life:"LIFE PATH",destiny:"NAAM NUMBER",
-     year:"2027 NUMBER",fb:"Facebook par share",share:"WhatsApp / Share",dl:"⬇️ Card photo download karo"},
+ hi:{sub:"अंक ज्योतिष से जानो तुम्हारा साल कैसा होगा!",name:"तुम्हारा नाम",dob:"जन्म तिथि",
+     go:"🔮 मेरा 2027 बताओ",career:"💼 Career",money:"💰 पैसा",love:"❤️ प्यार / परिवार",health:"🌿 सेहत",
+     color:"🎨 शुभ रंग",food:"🍽️ शुभ भोजन",months:"शुभ महीने",life:"LIFE PATH",destiny:"नाम नंबर",
+     year:"2027 NUMBER",fb:"Facebook पर शेयर",share:"WhatsApp / Share",dl:"⬇️ कार्ड फोटो डाउनलोड करो"},
  en:{sub:"Know how your year will be, through numerology!",name:"Your name",dob:"Date of birth",
      go:"🔮 Tell My 2027",career:"💼 Career",money:"💰 Money",love:"❤️ Love / Family",health:"🌿 Health",
-     color:"🎨 Lucky Colour",food:"🍽️ Lucky Food",months:"Lucky months",life:"LIFE PATH",destiny:"NAME NUMBER",
+     color:"🎨 शुभ रंग",food:"🍽️ शुभ भोजन",months:"Lucky months",life:"LIFE PATH",destiny:"NAME NUMBER",
      year:"2027 NUMBER",fb:"Share on Facebook",share:"WhatsApp / Share",dl:"⬇️ Download card photo"},
 };
 function applyLang(){
@@ -276,8 +275,8 @@ $("langEn").onclick=()=>{lang="en";applyLang();};
 let current=null;
 function calculate(){
   const name=$("name").value.trim(), dob=$("dob").value;
-  if(!name){ alert("Pehle apna naam likho 🙂"); return; }
-  if(!dob){ alert("Janm tithi chuno 🙂"); return; }
+  if(!name){ alert("पहले अपना नाम लिखो 🙂"); return; }
+  if(!dob){ alert("जन्म तिथि चुनो 🙂"); return; }
   const [y,m,d]=dob.split("-").map(Number);
   const lifePath=reduce(String(y)+String(m)+String(d));
   const destiny=reduce(name.toLowerCase().replace(/[^a-z]/g,"").split("").reduce((a,c)=>a+(LETTER[c]||0),0));
@@ -325,7 +324,7 @@ function sparkle(){
 }
 function shareText(){
   if(!current) return "";
-  return `✨ Mera 2027 ✨\n${current.name} — ${current.t.theme}\n${current.t.line}\nLucky colour: ${current.t.color} | Lucky food: ${current.t.food}\nTum bhi jaano apna 2027!`;
+  return `✨ मेरा 2027 ✨\n${current.name} — ${current.t.theme}\n${current.t.line}\nLucky colour: ${current.t.color} | Lucky food: ${current.t.food}\nतुम भी जानो अपना 2027!`;
 }
 $("heroCard").onclick=()=>{
   $("heroCard").style.display="none";
@@ -351,20 +350,20 @@ $("dlBtn").onclick=()=>{
   g.addColorStop(0,"#fff7e0"); g.addColorStop(.55,"#ffe3ae"); g.addColorStop(1,"#ffd98a");
   x.fillStyle=g; x.fillRect(0,0,1080,1350);
   x.textAlign="center"; x.fillStyle="#2a0a4a";
-  x.font="700 44px system-ui"; x.fillText("✨ Mera 2027 ✨",540,110);
+  x.font="700 44px system-ui"; x.fillText("✨ मेरा 2027 ✨",540,110);
   x.font="900 84px system-ui"; x.fillText(current.name,540,220);
   x.fillStyle="#c2410c"; x.font="900 52px system-ui";
   wrap(x,t.theme,540,310,940,64);
   x.fillStyle="#2a0a4a"; x.font="42px system-ui";
   wrap(x,t.line,540,470,920,56);
   x.font="900 44px system-ui";
-  x.fillText(`Life Path ${current.lifePath}  •  Naam ${current.destiny}  •  2027: ${current.personalYear}`,540,760);
+  x.fillText(`लाइफ़ पाथ ${current.lifePath}  •  नाम ${current.destiny}  •  2027: ${current.personalYear}`,540,760);
   x.font="42px system-ui";
-  x.fillText(`🎨 Lucky Colour: ${t.color}`,540,860);
-  x.fillText(`🍽️ Lucky Food: ${t.food}`,540,940);
-  x.fillText(`📅 Shubh Mahine: ${t.month}`,540,1020);
+  x.fillText(`🎨 शुभ रंग: ${t.color}`,540,860);
+  x.fillText(`🍽️ शुभ भोजन: ${t.food}`,540,940);
+  x.fillText(`📅 शुभ महीने: ${t.month}`,540,1020);
   x.font="700 38px system-ui"; x.fillStyle="#7b2cbf";
-  x.fillText("Tum bhi jaano apna 2027!",540,1180);
+  x.fillText("तुम भी जानो अपना 2027!",540,1180);
   const a=document.createElement("a");
   a.download="mera-2027.png"; a.href=c.toDataURL("image/png"); a.click();
 };

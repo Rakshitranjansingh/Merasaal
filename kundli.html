@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Meri Kundli 2027 — Grah tumhare baare mein kya kehte hain?</title>
+<title>मेरी कुण्डली 2027 — Grah tumhare baare mein kya kehte hain?</title>
 <meta name="description" content="Naam, janm tithi, samay aur sheher daalo — apni kundli, dasha aur 2027 ka gochar jaano.">
-<meta property="og:title" content="🪐 Meri Kundli 2027">
-<meta property="og:description" content="Tumhare grah 2027 ke baare mein kya kehte hain? Apni kundli banao aur share karo!">
+<meta property="og:title" content="🪐 मेरी कुण्डली 2027">
+<meta property="og:description" content="तुम्हारे ग्रह 2027 के बारे में क्या कहते हैं? Apni kundli banao aur share karo!">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;min-height:100dvh;
@@ -70,24 +70,24 @@
 <body>
 <div class="wrap">
   <h1>🪐 Meri Kundli <span class="yr">2027</span></h1>
-  <p class="sub" id="subText">Tumhare grah 2027 ke baare mein kya kehte hain?</p>
+  <p class="sub" id="subText">तुम्हारे ग्रह 2027 के बारे में क्या कहते हैं?</p>
 
   <div class="card" id="formCard">
-    <label for="name" id="nameLabel">Tumhara naam</label>
+    <label for="name" id="nameLabel">तुम्हारा नाम</label>
     <input id="name" type="text" placeholder="Mohit Ranjan" autocomplete="name">
     <div class="row">
       <div>
-        <label for="dob" id="dobLabel">Janm tithi</label>
+        <label for="dob" id="dobLabel">जन्म तिथि</label>
         <input id="dob" type="date">
       </div>
       <div>
-        <label for="tob" id="tobLabel">Janm samay</label>
+        <label for="tob" id="tobLabel">जन्म समय</label>
         <input id="tob" type="time">
       </div>
     </div>
-    <label for="city" id="cityLabel">Janm sheher</label>
+    <label for="city" id="cityLabel">जन्म शहर</label>
     <select id="city"></select>
-    <button class="bigBtn" id="goBtn">🪐 Meri Kundli Banao</button>
+    <button class="bigBtn" id="goBtn">🪐 मेरी कुण्डली बनाओ</button>
   </div>
 
   <div id="wait">
@@ -98,17 +98,16 @@
   <div id="result">
     <div id="summaryCard"></div>
     <div class="btnRow">
-      <button id="fbBtn">Facebook par share</button>
+      <button id="fbBtn">Facebook पर शेयर</button>
       <button id="shareBtn">WhatsApp / Share</button>
     </div>
-    <button id="dlBtn">⬇️ Card photo download karo</button>
-    <button class="bigBtn" id="moreBtn">🔍 Aur gehraai mein dekho</button>
+    <button id="dlBtn">⬇️ कार्ड फोटो डाउनलोड करो</button>
+    <button class="bigBtn" id="moreBtn">🔍 और गहराई में देखो</button>
     <div id="details"></div>
   </div>
 
-  <p class="note" id="noteText">Kundli graho ki asal sthiti se banti hai; uska matlab paramparik jyotish ke
-  hisaab se diya gaya hai — ye manoranjan aur jaankari ke liye hai, bhavishya tumhare karmon se banta hai. 💪<br>
-  <a href="./">✨ Mera 2027 (Numerology)</a> · <a href="https://rakshitranjansingh.github.io/Foodclash/">🍽️ Foodclash game</a></p>
+  <p class="note" id="noteText">कुण्डली ग्रहों की असल स्थिति से बनती है; उसका मतलब पारंपरिक ज्योतिष के हिसाब से दिया गया है — ये मनोरंजन और जानकारी के लिए है, भविष्य तुम्हारे कर्मों से बनता है। 💪<br>
+  <a href="./">✨ मेरा 2027 (अंक ज्योतिष)</a> · <a href="https://rakshitranjansingh.github.io/Foodclash/">🍽️ Foodclash गेम</a></p>
 
   <div id="langBar">
     <button id="langHi">हिंदी</button>
@@ -140,21 +139,21 @@ const CITIES=[
 ];
 $("city").innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join("");
 
-const RASHI_HI=["Mesh","Vrishabh","Mithun","Karka","Simha","Kanya","Tula","Vrishchik","Dhanu","Makar","Kumbh","Meen"];
+const RASHI_HI=["मेष","वृषभ","मिथुन","कर्क","सिंह","कन्या","तुला","वृश्चिक","धनु","मकर","कुम्भ","मीन"];
 const RASHI_EN=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
 const NAK=["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha",
  "Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha",
  "Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
 const GRAHA=[
- {id:"surya",hi:"Surya",en:"Sun",short:"Su",years:6},
- {id:"chandra",hi:"Chandra",en:"Moon",short:"Ch",years:10},
- {id:"mangal",hi:"Mangal",en:"Mars",short:"Ma",years:7},
- {id:"budh",hi:"Budh",en:"Mercury",short:"Bu",years:17},
- {id:"guru",hi:"Guru",en:"Jupiter",short:"Gu",years:16},
- {id:"shukra",hi:"Shukra",en:"Venus",short:"Shu",years:20},
- {id:"shani",hi:"Shani",en:"Saturn",short:"Sha",years:19},
- {id:"rahu",hi:"Rahu",en:"Rahu",short:"Ra",years:18},
- {id:"ketu",hi:"Ketu",en:"Ketu",short:"Ke",years:7},
+ {id:"surya",hi:"सूर्य",en:"Sun",short:"Su",years:6},
+ {id:"chandra",hi:"चन्द्र",en:"Moon",short:"Ch",years:10},
+ {id:"mangal",hi:"मंगल",en:"Mars",short:"Ma",years:7},
+ {id:"budh",hi:"बुध",en:"Mercury",short:"Bu",years:17},
+ {id:"guru",hi:"गुरु",en:"Jupiter",short:"Gu",years:16},
+ {id:"shukra",hi:"शुक्र",en:"Venus",short:"Shu",years:20},
+ {id:"shani",hi:"शनि",en:"Saturn",short:"Sha",years:19},
+ {id:"rahu",hi:"राहु",en:"Rahu",short:"Ra",years:18},
+ {id:"ketu",hi:"केतु",en:"Ketu",short:"Ke",years:7},
 ];
 const DASHA_ORDER=["ketu","shukra","surya","chandra","mangal","rahu","guru","shani","budh"];
 const gname=id=>{const g=GRAHA.find(x=>x.id===id);return lang==="en"?g.en:g.hi;};
@@ -268,10 +267,10 @@ function chartSVG(lagnaSign,placements,title){
 
 let current=null;
 const STR={
- hi:{sub:"Tumhare grah 2027 ke baare mein kya kehte hain?",name:"Tumhara naam",dob:"Janm tithi",tob:"Janm samay",
-     city:"Janm sheher",go:"🪐 Meri Kundli Banao",fb:"Facebook par share",share:"WhatsApp / Share",
-     dl:"⬇️ Card photo download karo",more:"🔍 Aur gehraai mein dekho",
-     wait:["Graho ki sthiti dekh rahe hain…","Lagna nikaal rahe hain…","2027 ka gochar jaanch rahe hain…"]},
+ hi:{sub:"तुम्हारे ग्रह 2027 के बारे में क्या कहते हैं?",name:"तुम्हारा नाम",dob:"जन्म तिथि",tob:"जन्म समय",
+     city:"जन्म शहर",go:"🪐 मेरी कुण्डली बनाओ",fb:"Facebook पर शेयर",share:"WhatsApp / Share",
+     dl:"⬇️ कार्ड फोटो डाउनलोड करो",more:"🔍 और गहराई में देखो",
+     wait:["ग्रहों की स्थिति देख रहे हैं…","लग्न निकाल रहे हैं…","2027 का गोचर जाँच रहे हैं…"]},
  en:{sub:"What do your planets say about 2027?",name:"Your name",dob:"Date of birth",tob:"Time of birth",
      city:"Birth city",go:"🪐 Make My Kundli",fb:"Share on Facebook",share:"WhatsApp / Share",
      dl:"⬇️ Download card photo",more:"🔍 See in depth",
@@ -293,8 +292,8 @@ $("langEn").onclick=()=>{lang="en";applyLang();};
 
 function calculate(){
   const name=$("name").value.trim(), dob=$("dob").value, tob=$("tob").value||"12:00";
-  if(!name){alert(lang==="en"?"Please write your name 🙂":"Pehle apna naam likho 🙂");return;}
-  if(!dob){alert(lang==="en"?"Please choose date of birth 🙂":"Janm tithi chuno 🙂");return;}
+  if(!name){alert(lang==="en"?"Please write your name 🙂":"पहले अपना नाम लिखो 🙂");return;}
+  if(!dob){alert(lang==="en"?"Please choose date of birth 🙂":"जन्म तिथि chuno 🙂");return;}
   const [y,m,d]=dob.split("-").map(Number), [hh,mm]=tob.split(":").map(Number);
   const city=CITIES[+$("city").value];
   const birthUTC=new Date(Date.UTC(y,m-1,d,hh,mm)-5.5*3600000); // IST
@@ -333,11 +332,11 @@ function summaryData(c){
 }
 function headline(c,s){
   const en=lang==="en";
-  if(s.goodJup&&s.benefic) return en?"2027 is your year of name and income":"2027 tumhare liye naam aur aamdani ka saal hai";
-  if(s.sade) return en?"2027 asks for patience — and will reward it":"2027 sabr maangega, lekin phal pakka dega";
-  if(s.goodJup) return en?"2027 brings growth and good news":"2027 mein unnati aur shubh samachar ka yog hai";
-  if(s.benefic) return en?"2027 is a year of comfort and relationships":"2027 sukh-suvidha aur rishton ka saal hai";
-  return en?"2027 is a year of steady effort and foundation":"2027 sthir mehnat aur neev mazboot karne ka saal hai";
+  if(s.goodJup&&s.benefic) return en?"2027 is your year of name and income":"2027 तुम्हारे लिए नाम और आमदनी का साल है";
+  if(s.sade) return en?"2027 asks for patience — and will reward it":"2027 सब्र माँगेगा, लेकिन फल पक्का देगा";
+  if(s.goodJup) return en?"2027 brings growth and good news":"2027 में उन्नति और शुभ समाचार का योग है";
+  if(s.benefic) return en?"2027 is a year of comfort and relationships":"2027 सुख-सुविधा और रिश्तों का साल है";
+  return en?"2027 is a year of steady effort and foundation":"2027 स्थिर मेहनत और नींव मज़बूत करने का साल है";
 }
 const stars=n=>"★".repeat(n)+"☆".repeat(5-n);
 function renderAll(){
@@ -346,28 +345,28 @@ function renderAll(){
   const pada=Math.floor((norm(c.lons.chandra)%(360/27))/(360/108))+1;
   const special=s.gaja
     ? (en?"Your kundli has <b>Gajakesari Yog</b> — a sign of respect, wisdom and success in life."
-         :"Tumhari kundli mein <b>Gajakesari Yog</b> hai — jeevan mein maan, buddhi aur safalta ka sanket.")
+         :"तुम्हारी कुण्डली में <b>गजकेसरी योग</b> है — जीवन में मान, बुद्धि और सफलता का संकेत।")
     : s.sade
     ? (en?"<b>Shani Sade Sati</b> is running — a time of discipline; hard work now builds a strong future."
-         :"<b>Shani ki Sade Sati</b> chal rahi hai — ye anushasan ka samay hai; ab ki mehnat aage ki mazboot neev hai.")
+         :"<b>शनि की साढ़े साती</b> चल रही है — ये अनुशासन का समय है; अब की मेहनत आगे की मज़बूत नींव है।")
     : (en?`In 2027, <b>${gname(c.maha27.lord)} Mahadasha</b> and <b>${gname(c.antar27.lord)} Antardasha</b> will run — the season of your life is changing accordingly.`
-         :`2027 mein <b>${gname(c.maha27.lord)} Mahadasha</b> aur <b>${gname(c.antar27.lord)} Antardasha</b> chalegi — jeevan ka mausam usi hisaab se badlega.`);
+         :`2027 में <b>${gname(c.maha27.lord)} महादशा</b> और <b>${gname(c.antar27.lord)} अंतर्दशा</b> चलेगी — जीवन का मौसम उसी हिसाब से बदलेगा।`);
   const luckyMonth=["January","February","March","April","May","June","July","August","September","October","November","December"]
     [(c.lagnaSign+c.moonSign+7)%12];
   $("summaryCard").innerHTML=`
-    <div class="who">🪐 ${en?"My Kundli 2027":"Meri Kundli 2027"} 🪐</div>
+    <div class="who">🪐 ${en?"My Kundli 2027":"मेरी कुण्डली 2027"} 🪐</div>
     <div class="name">${c.name}</div>
     <div class="identity">${en
       ?`You are <b>${rashiName(c.lagnaSign)} Lagna, ${rashiName(c.moonSign)} Rashi</b> — birth Nakshatra <b>${nak}</b>`
-      :`Tum <b>${rashiName(c.lagnaSign)} Lagna, ${rashiName(c.moonSign)} Rashi</b> ke ho — janm Nakshatra <b>${nak}</b>`}</div>
+      :`तुम <b>${rashiName(c.lagnaSign)} लग्न, ${rashiName(c.moonSign)} राशि</b> के हो — जन्म नक्षत्र <b>${nak}</b>`}</div>
     <div class="headline">${headline(c,s)}</div>
     <div class="starsRow">
       <div>💼 ${en?"Career":"Career"}<span class="st">${stars(s.career)}</span></div>
-      <div>💰 ${en?"Money":"Paisa"}<span class="st">${stars(s.money)}</span></div>
-      <div>❤️ ${en?"Love":"Pyaar"}<span class="st">${stars(s.love)}</span></div>
+      <div>💰 ${en?"Money":"पैसा"}<span class="st">${stars(s.money)}</span></div>
+      <div>❤️ ${en?"Love":"प्यार"}<span class="st">${stars(s.love)}</span></div>
     </div>
     <div class="special">${special}</div>
-    <div class="special">📅 ${en?"Your luckiest month in 2027":"2027 mein tumhara sabse shubh mahina"}: <b>${luckyMonth}</b></div>`;
+    <div class="special">📅 ${en?"Your luckiest month in 2027":"2027 में तुम्हारा सबसे शुभ महीना"}: <b>${luckyMonth}</b></div>`;
   renderDetails(c,s,nak,pada);
 }
 function placements(c,baseSign,navamsa){
@@ -388,44 +387,44 @@ function renderDetails(c,s,nak,pada){
   const jupFromMoon=s.jupHouse, satFromMoon=s.satHouse;
   $("details").innerHTML=`
   <div class="detailCard">
-    <h3>🪐 ${en?"Lagna Kundli (Birth Chart)":"Lagna Kundli (Janm Kundli)"}</h3>
+    <h3>🪐 ${en?"Lagna Kundli (Birth Chart)":"लग्न कुण्डली (जन्म कुण्डली)"}</h3>
     <p>${en?"This is your birth chart — where the planets actually were in the sky when you were born. The top-centre box is your Lagna, which is you yourself."
-           :"Ye tumhari janm kundli hai — janm ke samay grah aakash mein jahan the, wahi ismein dikh raha hai. Beech upar wala khana tumhara Lagna hai, jo tum khud ho."}</p>
+           :"ये तुम्हारी जन्म कुण्डली है — जन्म के समय ग्रह आकाश में जहाँ थे, वही इसमें दिख रहा है। बीच ऊपर वाला खाना तुम्हारा लग्न है, जो तुम ख़ुद हो।"}</p>
     ${chartSVG(c.lagnaSign,placements(c,c.lagnaSign,false),"Lagna Kundli")}
     <p>${en?`Your <b>Sun is in house ${sunHouse}</b> — ${sunHouse===10?"a sign of name and authority in work.":"it shows where your pride and identity shine most."}`
-           :`Tumhara <b>Suraj ${sunHouse}vein ghar mein</b> hai — ${sunHouse===10?"kaam mein naam aur adhikaar ka yog hai.":"ye batata hai ki tumhari pehchan aur garv kahan sabse zyada chamakta hai."}`}</p>
-    <table><tr><th>${en?"Planet":"Grah"}</th><th>${en?"Sign":"Rashi"}</th><th>${en?"House":"Ghar"}</th><th>Degree</th></tr>${rows}</table>
+           :`तुम्हारा <b>सूर्य ${sunHouse}वें घर में</b> है — ${sunHouse===10?"काम में नाम और अधिकार का योग है।":"ये बताता है कि तुम्हारी पहचान और गर्व कहाँ सबसे ज़्यादा चमकता है।"}`}</p>
+    <table><tr><th>${en?"Planet":"ग्रह"}</th><th>${en?"Sign":"राशि"}</th><th>${en?"House":"घर"}</th><th>Degree</th></tr>${rows}</table>
     <p>${en?`Lagna: <b>${rashiName(c.lagnaSign)}</b> · Rashi: <b>${rashiName(c.moonSign)}</b> · Nakshatra: <b>${nak}</b> (Pada ${pada})`
-           :`Lagna: <b>${rashiName(c.lagnaSign)}</b> · Rashi: <b>${rashiName(c.moonSign)}</b> · Nakshatra: <b>${nak}</b> (Charan ${pada})`}</p>
+           :`लग्न: <b>${rashiName(c.lagnaSign)}</b> · राशि: <b>${rashiName(c.moonSign)}</b> · नक्षत्र: <b>${nak}</b> (चरण ${pada})`}</p>
   </div>
   <div class="detailCard">
-    <h3>⏳ ${en?"Dasha — the season of your life":"Dasha — jeevan ka mausam"}</h3>
+    <h3>⏳ ${en?"Dasha — the season of your life":"दशा — जीवन का मौसम"}</h3>
     <p>${en?"Dasha is like the season of life. Each planet runs your life's weather for some years."
-           :"Dasha matlab samay ka mausam. Har grah kuch saalon tak tumhare jeevan ka mausam chalata hai."}</p>
+           :"दशा मतलब समय का मौसम। हर ग्रह कुछ सालों तक तुम्हारे जीवन का मौसम चलाता है।"}</p>
     <p>${en?`Right now <b>${gname(c.mahaNow.lord)} Mahadasha</b> with <b>${gname(c.antarNow.lord)} Antardasha</b> is running (till ${fmt(c.antarNow.end)}). In 2027 it will be <b>${gname(c.maha27.lord)}–${gname(c.antar27.lord)}</b>.`
-           :`Abhi <b>${gname(c.mahaNow.lord)} Mahadasha</b> mein <b>${gname(c.antarNow.lord)} Antardasha</b> chal rahi hai (${fmt(c.antarNow.end)} tak). 2027 mein <b>${gname(c.maha27.lord)}–${gname(c.antar27.lord)}</b> rahegi.`}</p>
+           :`अभी <b>${gname(c.mahaNow.lord)} महादशा</b> में <b>${gname(c.antarNow.lord)} अंतर्दशा</b> चल रही है (${fmt(c.antarNow.end)} तक)। 2027 में <b>${gname(c.maha27.lord)}–${gname(c.antar27.lord)}</b> रहेगी।`}</p>
   </div>
   <div class="detailCard">
-    <h3>🔭 ${en?"2027 Gochar (Transits)":"2027 Gochar"}</h3>
+    <h3>🔭 ${en?"2027 गोचर (Transits)":"2027 गोचर"}</h3>
     <p>${en?"Gochar means the current movement of planets. In 2027:"
-           :"Gochar matlab graho ki abhi ki chaal. 2027 mein:"}</p>
+           :"गोचर मतलब ग्रहों की अभी की चाल। 2027 में:"}</p>
     <p>• <b>${en?"Jupiter":"Guru"}</b> ${en?`in house ${jupFromMoon} from your Rashi — ${s.goodJup?"auspicious for growth, income and good news.":"a time to learn and prepare; results build slowly."}`
-           :`tumhari rashi se ${jupFromMoon}vein ghar mein — ${s.goodJup?"unnati, aamdani aur shubh samachar ke liye shubh.":"seekhne aur taiyaari ka samay; phal dheere-dheere banta hai."}`}</p>
+           :`तुम्हारी राशि से ${jupFromMoon}वें घर में — ${s.goodJup?"उन्नति, आमदनी और शुभ समाचार के लिए शुभ।":"सीखने और तैयारी का समय; फल धीरे-धीरे बनता है।"}`}</p>
     <p>• <b>${en?"Saturn":"Shani"}</b> ${en?`in house ${satFromMoon} from your Rashi — ${s.sade?"Sade Sati is running; discipline and patience will protect you.":"no Sade Sati; steady effort will give steady results."}`
-           :`tumhari rashi se ${satFromMoon}vein ghar mein — ${s.sade?"Sade Sati chal rahi hai; anushasan aur sabr tumhari raksha karenge.":"Sade Sati nahi hai; sthir mehnat ka sthir phal milega."}`}</p>
+           :`तुम्हारी राशि से ${satFromMoon}वें घर में — ${s.sade?"साढ़े साती चल रही है; अनुशासन और सब्र तुम्हारी रक्षा करेंगे।":"साढ़े साती नहीं है; स्थिर मेहनत का स्थिर फल मिलेगा।"}`}</p>
     <p>• <b>Rahu–Ketu</b> ${en?`in houses ${houseFrom(signOf(c.transitMid.rahu),c.moonSign)} and ${houseFrom(signOf(c.transitMid.ketu),c.moonSign)} from your Rashi — sudden changes in those areas of life are possible.`
-           :`tumhari rashi se ${houseFrom(signOf(c.transitMid.rahu),c.moonSign)}vein aur ${houseFrom(signOf(c.transitMid.ketu),c.moonSign)}vein ghar mein — jeevan ke un hisso mein achanak badlav aa sakta hai.`}</p>
+           :`तुम्हारी राशि से ${houseFrom(signOf(c.transitMid.rahu),c.moonSign)}वें और ${houseFrom(signOf(c.transitMid.ketu),c.moonSign)}वें घर में — जीवन के उन हिस्सों में अचानक बदलाव आ सकता है।`}</p>
   </div>
   <div class="detailCard">
-    <h3>🌙 ${en?"Chandra Kundli (Moon Chart)":"Chandra Kundli"}</h3>
+    <h3>🌙 ${en?"चन्द्र कुण्डली (Moon Chart)":"चन्द्र कुण्डली"}</h3>
     <p>${en?"This is the chart of the mind. It is made by taking the Moon's sign as the first house — feelings and everyday happiness are read from here."
-           :"Ye man ki kundli hai. Chandra jis rashi mein baitha hai, use pehla ghar maan kar banti hai — bhavnaayein aur roz ka sukh-dukh isse dekha jata hai."}</p>
-    ${chartSVG(c.moonSign,placements(c,c.moonSign,false),"Chandra Kundli")}
+           :"ये मन की कुण्डली है। चन्द्र जिस राशि में बैठा है, उसे पहला घर मानकर बनती है — भावनाएँ और रोज़ का सुख-दुख इससे देखा जाता है।"}</p>
+    ${chartSVG(c.moonSign,placements(c,c.moonSign,false),"चन्द्र कुण्डली")}
   </div>
   <div class="detailCard">
-    <h3>💍 ${en?"Navamsa Chart (D9)":"Navamsa Chart (D9)"}</h3>
+    <h3>💍 ${en?"नवांश चार्ट (D9)":"नवांश चार्ट (D9)"}</h3>
     <p>${en?"This is the chart within the chart. Marriage, life partner and the depth of fortune are read from here. Planets strong here give more with age."
-           :"Ye kundli ke andar ki kundli hai. Shaadi, jeevan saathi aur bhagya ki gehrai isse dekhi jati hai. Jo grah yahan mazboot hai, wo umar ke saath aur phal deta hai."}</p>
+           :"ये कुण्डली के अंदर की कुण्डली है। शादी, जीवन साथी और भाग्य की गहराई इससे देखी जाती है। जो ग्रह यहाँ मज़बूत है, वो उम्र के साथ और फल देता है।"}</p>
     ${chartSVG(navamsaSign(c.lagnaLon),placements(c,navamsaSign(c.lagnaLon),true),"Navamsa")}
   </div>`;
 }
@@ -442,7 +441,7 @@ function sparkle(){
 function shareText(){
   if(!current)return "";
   const c=current,s=summaryData(c);
-  return `🪐 Meri Kundli 2027 🪐\n${c.name} — ${rashiName(c.lagnaSign)} Lagna, ${rashiName(c.moonSign)} Rashi\n${headline(c,s)}\nTum bhi jaano apni kundli!`;
+  return `🪐 मेरी कुण्डली 2027 🪐\n${c.name} — ${rashiName(c.lagnaSign)} Lagna, ${rashiName(c.moonSign)} Rashi\n${headline(c,s)}\nतुम भी जानो अपनी कुण्डली!`;
 }
 $("goBtn").onclick=calculate;
 $("moreBtn").onclick=()=>{
@@ -455,7 +454,7 @@ $("fbBtn").onclick=()=>{
 };
 $("shareBtn").onclick=async()=>{
   const text=shareText()+"\n"+location.href;
-  if(navigator.share){try{await navigator.share({title:"Meri Kundli 2027",text,url:location.href});}catch(e){}}
+  if(navigator.share){try{await navigator.share({title:"मेरी कुण्डली 2027",text,url:location.href});}catch(e){}}
   else window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
 };
 $("dlBtn").onclick=()=>{
@@ -467,18 +466,18 @@ $("dlBtn").onclick=()=>{
   g.addColorStop(0,"#fff7e0");g.addColorStop(.55,"#ffe3ae");g.addColorStop(1,"#ffd98a");
   x.fillStyle=g;x.fillRect(0,0,1080,1350);
   x.textAlign="center";x.fillStyle="#3a1503";
-  x.font="700 44px system-ui";x.fillText("🪐 Meri Kundli 2027 🪐",540,110);
+  x.font="700 44px system-ui";x.fillText("🪐 मेरी कुण्डली 2027 🪐",540,110);
   x.font="900 80px system-ui";x.fillText(c.name,540,220);
   x.font="700 44px system-ui";
-  x.fillText(`${rashiName(c.lagnaSign)} Lagna · ${rashiName(c.moonSign)} Rashi`,540,300);
+  x.fillText(`${rashiName(c.lagnaSign)} लग्न · ${rashiName(c.moonSign)} राशि`,540,300);
   x.fillStyle="#c2410c";x.font="900 50px system-ui";
   wrap(x,headline(c,s),540,410,940,62);
   x.fillStyle="#3a1503";x.font="44px system-ui";
   x.fillText(`💼 Career ${stars(s.career)}`,540,620);
-  x.fillText(`💰 Paisa ${stars(s.money)}`,540,700);
-  x.fillText(`❤️ Pyaar ${stars(s.love)}`,540,780);
+  x.fillText(`💰 पैसा ${stars(s.money)}`,540,700);
+  x.fillText(`❤️ प्यार ${stars(s.love)}`,540,780);
   x.font="700 40px system-ui";x.fillStyle="#7c2d12";
-  x.fillText("Tum bhi jaano apni kundli — merasaal.in",540,1180);
+  x.fillText("तुम भी जानो अपनी कुण्डली — merasaal.in",540,1180);
   const a=document.createElement("a");a.download="meri-kundli-2027.png";
   a.href=cv.toDataURL("image/png");a.click();
 };
