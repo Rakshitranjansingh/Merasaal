@@ -333,17 +333,20 @@ $("heroCard").onclick=()=>{
   setTimeout(()=>$("name").focus(),350);
 };
 $("goBtn").onclick=calculate;
-$("fbBtn").onclick=()=>{
+$("fbBtn").onclick=async()=>{
+  if(await shareCardImage())return;
+  downloadCard();
   const url=encodeURIComponent(location.href);
   window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${encodeURIComponent(shareText())}`,"_blank");
 };
 $("shareBtn").onclick=async()=>{
+  if(await shareCardImage())return;
   const text=shareText()+"\n"+location.href;
   if(navigator.share){ try{ await navigator.share({title:"Mera 2027",text,url:location.href}); }catch(e){} }
   else window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
 };
-$("dlBtn").onclick=()=>{
-  if(!current) return;
+function makeCardCanvas(){
+  if(!current) return null;
   const c=document.createElement("canvas"); c.width=1080; c.height=1350;
   const x=c.getContext("2d"), t=current.t;
   const g=x.createLinearGradient(0,0,1080,1350);
@@ -364,9 +367,23 @@ $("dlBtn").onclick=()=>{
   x.fillText(`📅 शुभ महीने: ${t.month}`,540,1020);
   x.font="700 38px system-ui"; x.fillStyle="#7b2cbf";
   x.fillText("तुम भी जानो अपना 2027!",540,1180);
+  return c;
+}
+function downloadCard(){
+  if(!current)return;
   const a=document.createElement("a");
-  a.download="mera-2027.png"; a.href=c.toDataURL("image/png"); a.click();
-};
+  a.download="mera-2027.png"; a.href=makeCardCanvas().toDataURL("image/png"); a.click();
+}
+$("dlBtn").onclick=downloadCard;
+async function shareCardImage(){
+  const blob=await new Promise(r=>makeCardCanvas().toBlob(r,"image/png"));
+  const file=new File([blob],"mera-2027.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:"मेरा 2027",
+      text:shareText()+"\n"+location.href});return true;}catch(e){return false;}
+  }
+  return false;
+}
 function wrap(x,text,cx,y,maxW,lh){
   const words=text.split(" "); let line="";
   for(const w of words){

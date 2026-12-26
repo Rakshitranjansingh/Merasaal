@@ -375,6 +375,51 @@ function placements(c,baseSign,navamsa){
     return {short:g.short,house:houseFrom(sign,baseSign),sign};
   });
 }
+
+function moonTrait(sign){
+  const hi=["तुम्हारे मन में नयी शुरुआत की आग रहती है — मन जल्दी उत्साहित होता है, बस धैर्य साथ रखो।",
+   "तुम्हारा मन स्थिरता और आराम चाहता है — अच्छा खाना, अपनों का साथ और सुरक्षित भविष्य तुम्हें सुकून देता है।",
+   "तुम्हारा मन जिज्ञासु है — बातचीत, नयी जानकारी और लोगों से मिलना तुम्हें ऊर्जा देता है।",
+   "तुम्हारा मन भावुक और घर-परिवार से जुड़ा है — अपनों की खुशी ही तुम्हारी खुशी है।",
+   "तुम्हारे मन में सम्मान और पहचान की चाह है — जब लोग तुम्हारे काम को सराहते हैं, मन खिल उठता है।",
+   "तुम्हारा मन व्यवस्था पसंद करता है — हर चीज़ सही और साफ़ हो तो मन शांत रहता है।",
+   "तुम्हारा मन संतुलन और साथ चाहता है — अकेलापन तुम्हें नहीं भाता, अच्छे रिश्ते तुम्हारी ताक़त हैं।",
+   "तुम्हारा मन गहरा और रहस्यमय है — तुम कम बोलते हो, लेकिन अंदर बहुत कुछ चलता रहता है।",
+   "तुम्हारा मन स्वतंत्र और आशावादी है — सफ़र, ज्ञान और खुला आकाश तुम्हें बुलाता है।",
+   "तुम्हारा मन ज़िम्मेदार और महत्वाकांक्षी है — तुम धीरे-धीरे, लेकिन पक्की सफलता की ओर बढ़ते हो।",
+   "तुम्हारा मन सबसे अलग सोचता है — दोस्ती और समाज के लिए कुछ करना तुम्हें अच्छा लगता है।",
+   "तुम्हारा मन कोमल और कल्पनाशील है — संगीत, भक्ति और शांति तुम्हारे मन की दवा है।"];
+  const en=["Your mind loves new beginnings — it gets excited quickly; just keep patience along.",
+   "Your mind seeks stability and comfort — good food, loved ones and a secure future give you peace.",
+   "Your mind is curious — conversation, new information and meeting people energise you.",
+   "Your mind is emotional and tied to home — your loved ones' happiness is your happiness.",
+   "Your mind seeks respect and recognition — appreciation makes your heart bloom.",
+   "Your mind loves order — when everything is right and clean, your mind is calm.",
+   "Your mind seeks balance and companionship — loneliness does not suit you; good relationships are your strength.",
+   "Your mind is deep and mysterious — you speak less, but a lot goes on inside.",
+   "Your mind is free and optimistic — travel, knowledge and open skies call you.",
+   "Your mind is responsible and ambitious — you move slowly but surely towards success.",
+   "Your mind thinks differently — friendship and doing something for society feels right.",
+   "Your mind is gentle and imaginative — music, devotion and peace are its medicine."];
+  return (lang==="en"?en:hi)[sign];
+}
+function careerLoveText(c,s){
+  const en=lang==="en";
+  const tenth=(c.lagnaSign+9)%12;
+  const inTenth=GRAHA.filter(g=>signOf(c.lons[g.id])===tenth).map(g=>gname(g.id));
+  const seventh=(c.lagnaSign+6)%12;
+  const inSeventh=GRAHA.filter(g=>signOf(c.lons[g.id])===seventh).map(g=>gname(g.id));
+  const venusHouse=houseFrom(signOf(c.lons.shukra),c.lagnaSign);
+  const saturnHouse=houseFrom(signOf(c.lons.shani),c.lagnaSign);
+  const career=en
+    ?`Your 10th house (career) is <b>${rashiName(tenth)}</b>${inTenth.length?`, with <b>${inTenth.join(", ")}</b> sitting there — work will keep you in the public eye and effort will be noticed`:" — your career grows through the lord of this house and steady effort"}. Saturn in house ${saturnHouse} says success comes with discipline, not shortcuts. In 2027, ${gname(c.maha27.lord)}–${gname(c.antar27.lord)} dasha with Jupiter in house ${s.jupHouse} from your Rashi ${s.goodJup?"supports promotion, a better role or income growth — ask for what you deserve":"asks you to build skills and visibility; the reward follows"}. Practical tip: keep proof of your work ready and say yes to responsibility before others do.`
+    :`तुम्हारा दसवाँ घर (करियर) <b>${rashiName(tenth)}</b> है${inTenth.length?`, वहाँ <b>${inTenth.join(", ")}</b> बैठा है — काम तुम्हें लोगों की नज़र में रखेगा और मेहनत दिखेगी`:" — तुम्हारा करियर इस घर के स्वामी और स्थिर मेहनत से बढ़ेगा"}। शनि ${saturnHouse}वें घर में कहता है कि सफलता अनुशासन से मिलेगी, शॉर्टकट से नहीं। 2027 में ${gname(c.maha27.lord)}–${gname(c.antar27.lord)} दशा और राशि से ${s.jupHouse}वें घर में गुरु ${s.goodJup?"तरक्की, बेहतर भूमिका या आमदनी बढ़ने का साथ देता है — जो हक़ है, वो माँगो":"कहता है कि हुनर और पहचान बनाओ; फल पीछे-पीछे आएगा"}। काम की सलाह: अपने काम का सबूत तैयार रखो और ज़िम्मेदारी दूसरों से पहले उठाओ।`;
+  const love=en
+    ?`Your 7th house (marriage/partnership) is <b>${rashiName(seventh)}</b>${inSeventh.length?`, with <b>${inSeventh.join(", ")}</b> there — partnership will be a central theme of your life`:""}. Venus, the planet of love, sits in house ${venusHouse} — ${venusHouse===7?"love and marriage are blessed; your partner brings luck":venusHouse===5?"romance comes naturally to you; creativity and love feed each other":"you express love through care and responsibility more than words"}. In 2027 the dasha ${["shukra","chandra"].includes(c.maha27.lord)||["shukra","chandra"].includes(c.antar27.lord)?"favours relationships — a good time to deepen bonds or take the next step":"asks for patience and listening; small kindnesses will keep love strong"}. Practical tip: give time before advice — being heard is what your partner values most.`
+    :`तुम्हारा सातवाँ घर (शादी/साझेदारी) <b>${rashiName(seventh)}</b> है${inSeventh.length?`, वहाँ <b>${inSeventh.join(", ")}</b> है — साझेदारी तुम्हारे जीवन का मुख्य विषय रहेगी`:""}। प्रेम का ग्रह शुक्र ${venusHouse}वें घर में है — ${venusHouse===7?"प्रेम और शादी पर आशीर्वाद है; साथी भाग्य लेकर आएगा":venusHouse===5?"प्रेम तुम्हें सहज आता है; रचनात्मकता और प्यार एक-दूसरे को बढ़ाते हैं":"तुम प्यार शब्दों से ज़्यादा देखभाल और ज़िम्मेदारी से जताते हो"}। 2027 की दशा ${["shukra","chandra"].includes(c.maha27.lord)||["shukra","chandra"].includes(c.antar27.lord)?"रिश्तों के पक्ष में है — बंधन गहरा करने या अगला कदम उठाने का अच्छा समय है":"सब्र और सुनने की माँग करती है; छोटी-छोटी मेहरबानियाँ प्यार को मज़बूत रखेंगी"}। काम की सलाह: सलाह से पहले समय दो — सुना जाना ही साथी के लिए सबसे बड़ी बात है।`;
+  return {career,love};
+}
+
 function renderDetails(c,s,nak,pada){
   const en=lang==="en";
   const rows=GRAHA.map(g=>{
@@ -426,6 +471,9 @@ function renderDetails(c,s,nak,pada){
     <p>${en?"This is the chart within the chart. Marriage, life partner and the depth of fortune are read from here. Planets strong here give more with age."
            :"ये कुण्डली के अंदर की कुण्डली है। शादी, जीवन साथी और भाग्य की गहराई इससे देखी जाती है। जो ग्रह यहाँ मज़बूत है, वो उम्र के साथ और फल देता है।"}</p>
     ${chartSVG(navamsaSign(c.lagnaLon),placements(c,navamsaSign(c.lagnaLon),true),"Navamsa")}
+    <p><b>${en?"Conclusion:":"निष्कर्ष:"}</b> ${en
+      ?`Your Navamsa Lagna is <b>${rashiName(navamsaSign(c.lagnaLon))}</b> and Venus sits in house ${houseFrom(navamsaSign(c.lons.shukra),navamsaSign(c.lagnaLon))} of the Navamsa — ${houseFrom(navamsaSign(c.lons.shukra),navamsaSign(c.lagnaLon))===7?"marriage is strongly blessed; your partner will be a source of fortune":houseFrom(navamsaSign(c.lons.shukra),navamsaSign(c.lagnaLon))===10?"your partner supports your career and public name":"love matures with time and mutual respect; the second half of life is more fortunate in relationships"}. Planets strong in Navamsa give their best results after the age of 30–35, so your fortune deepens with age.`
+      :`तुम्हारा नवांश लग्न <b>${rashiName(navamsaSign(c.lagnaLon))}</b> है और शुक्र नवांश के ${houseFrom(navamsaSign(c.lons.shukra),navamsaSign(c.lagnaLon))}वें घर में है — ${houseFrom(navamsaSign(c.lons.shukra),navamsaSign(c.lagnaLon))===7?"शादी पर मज़बूत आशीर्वाद है; साथी भाग्य का स्रोत बनेगा":houseFrom(navamsaSign(c.lons.shukra),navamsaSign(c.lagnaLon))===10?"साथी तुम्हारे करियर और नाम का सहारा बनेगा":"प्रेम समय और आपसी सम्मान से पकता है; जीवन का दूसरा भाग रिश्तों में अधिक भाग्यशाली है"}। नवांश में मज़बूत ग्रह 30–35 की उम्र के बाद अपना सर्वोत्तम फल देते हैं, इसलिए तुम्हारा भाग्य उम्र के साथ गहरा होता जाएगा।`}</p>
   </div>`;
 }
 function sparkle(){
@@ -457,8 +505,7 @@ $("shareBtn").onclick=async()=>{
   if(navigator.share){try{await navigator.share({title:"मेरी कुण्डली 2027",text,url:location.href});}catch(e){}}
   else window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
 };
-$("dlBtn").onclick=()=>{
-  if(!current)return;
+function makeCardCanvas(){
   const c=current,s=summaryData(c);
   const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;
   const x=cv.getContext("2d");
@@ -478,9 +525,14 @@ $("dlBtn").onclick=()=>{
   x.fillText(`❤️ प्यार ${stars(s.love)}`,540,780);
   x.font="700 40px system-ui";x.fillStyle="#7c2d12";
   x.fillText("तुम भी जानो अपनी कुण्डली — merasaal.in",540,1180);
+  return cv;
+}
+function downloadCard(){
+  if(!current)return;
   const a=document.createElement("a");a.download="meri-kundli-2027.png";
-  a.href=cv.toDataURL("image/png");a.click();
-};
+  a.href=makeCardCanvas().toDataURL("image/png");a.click();
+}
+$("dlBtn").onclick=downloadCard;
 function wrap(x,text,cx,y,maxW,lh){
   const words=text.split(" ");let line="";
   for(const w of words){
