@@ -19,7 +19,7 @@
   .card{background:#ffffff14;border:1.5px solid #ffffff33;border-radius:22px;padding:20px 16px;
     backdrop-filter:blur(8px);box-shadow:0 14px 34px #0007}
   label{display:block;text-align:left;font-weight:700;font-size:14px;margin:12px 2px 6px}
-  input{width:100%;font:inherit;font-size:18px;padding:13px 14px;border-radius:14px;border:2px solid #ffffff44;
+  input{width:100%;max-width:100%;min-width:0;font:inherit;font-size:18px;padding:13px 14px;border-radius:14px;border:2px solid #ffffff44;
     background:#ffffffee;color:#2a0a4a;outline:none}
   input:focus{border-color:#ffd60a}
   .bigBtn{margin-top:20px;width:100%;font:inherit;font-size:21px;font-weight:900;color:#3b0a6d;cursor:pointer;
@@ -50,12 +50,18 @@
   .note{font-size:12.5px;opacity:.75;margin-top:18px;line-height:1.5}
   .sparkle{position:fixed;pointer-events:none;animation:fall linear forwards;z-index:5}
   @keyframes fall{to{transform:translateY(110dvh) rotate(360deg);opacity:0}}
+
+  input[type="date"]{ -webkit-appearance:none; appearance:none; text-align:left; }
+  #langBar{ margin-top:26px; display:flex; gap:10px; justify-content:center; }
+  #langBar button{ font:inherit; font-weight:800; padding:10px 22px; border-radius:999px;
+    border:2px solid #ffffff66; background:#ffffff14; color:#fff; cursor:pointer; }
+  #langBar button.active{ background:#ffd60a; color:#3b0a6d; border-color:#ffd60a; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>✨ Mera <span class="yr">2027</span> ✨</h1>
-  <p class="sub">Numerology se jaano tumhara saal kaisa hoga!</p>
+  <p class="sub" id="subText">Numerology se jaano tumhara saal kaisa hoga!</p>
 
   <div class="card" id="heroCard" role="button" tabindex="0"
        style="cursor:pointer;padding:34px 18px;background:linear-gradient(160deg,#ffffff26,#ffffff10)">
@@ -67,9 +73,9 @@
   </div>
 
   <div class="card" id="formCard" style="display:none">
-    <label for="name">Tumhara naam</label>
-    <input id="name" type="text" placeholder="Jaise: Rakshit" autocomplete="name">
-    <label for="dob">Janm tithi (date of birth)</label>
+    <label for="name" id="nameLabel">Tumhara naam</label>
+    <input id="name" type="text" placeholder="Mohit Ranjan" autocomplete="name">
+    <label for="dob" id="dobLabel">Janm tithi (date of birth)</label>
     <input id="dob" type="date">
     <button class="bigBtn" id="goBtn">🔮 Mera 2027 Batao</button>
   </div>
@@ -88,6 +94,10 @@
     style="color:#ffd60a;font-weight:900">Foodclash game khelo</a> (muft hai!)</p>
   <p class="note">Ye sirf manoranjan ke liye hai — numerology ek prachin vishwas hai,
   bhavishya tumhare karmon se banta hai. Mehnat karo, 2027 tumhara hoga! 💪</p>
+  <div id="langBar">
+    <button id="langHi">हिंदी</button>
+    <button id="langEn">English</button>
+  </div>
 </div>
 
 <script>
@@ -163,6 +173,99 @@ const THEMES={
     health:"Shareer ko mandir samjho — khana, neend, vyayam teeno.",
     color:"Sunehra 💛",food:"Dal Makhani",month:"April aur October"},
 };
+
+const THEMES_EN={
+ 1:{theme:"Year of New Beginnings 🚀",line:"In 2027 you will rise as a leader. The work you have been dreaming of for years will finally begin.",
+    career:"A new responsibility or a fresh start is indicated. You must take the first step.",
+    money:"New income sources will open, but control spending in the first 3 months.",
+    love:"Your voice will matter in relationships. Avoid ego.",
+    health:"Energy will be high. Just sleep well, that is the medicine.",
+    color:"Orange 🧡",food:"Aloo Paratha",month:"March and November"},
+ 2:{theme:"Year of Patience & Balance 🌙",line:"2027 will teach you that everything has its right time. Partnership and teamwork will bring victory.",
+    career:"Together you will achieve more than alone. An old friend will help.",
+    money:"Savings will grow slowly. Avoid lending money.",
+    love:"Love will deepen. Learn to listen and relationships will heal.",
+    health:"A calm mind is the best health. Meditation will help.",
+    color:"White 🤍",food:"Idli Sambar",month:"February and October"},
+ 3:{theme:"Year of Name & Fame 🌟",line:"In 2027 your voice will be heard. Creative work, speaking, writing — wherever you stand, you will shine.",
+    career:"Promotion or recognition is indicated. Show your work, do not hide it.",
+    money:"Both spending and earning will rise. Do not waste money on show-off.",
+    love:"Your cheerful nature will attract everyone. New people will enter your life.",
+    health:"Take care of your stomach, reduce outside food.",
+    color:"Yellow 💛",food:"Jalebi",month:"April and December"},
+ 4:{theme:"Year of Hard Work's Reward 🧱",line:"2027 is for building a strong foundation. The effort you put in now will serve you for years.",
+    career:"Discipline and systems will bring success. Avoid shortcuts.",
+    money:"Auspicious for home, land or long-term savings.",
+    love:"Relationships will deepen through responsibility. Giving time is love.",
+    health:"Care for your back and knees. Make daily walking a habit.",
+    color:"Green 💚",food:"Dal Bati",month:"January and September"},
+ 5:{theme:"Year of Change & Travel ✈️",line:"Life will turn a new page in 2027 — a new place, new work or a new journey. Do not fear change, it is your victory.",
+    career:"A job change or transfer is indicated. Take risks thoughtfully.",
+    money:"Money will come and go. Keep one part saved separately.",
+    love:"Romance will be exciting. Give each other freedom.",
+    health:"Be careful with food while travelling. Drink more water.",
+    color:"Blue 💙",food:"Vada Pav",month:"May and August"},
+ 6:{theme:"Year of Family & Love ❤️",line:"2027 belongs to home and family. Relationships will join and happiness will come home.",
+    career:"Stability at work. Helping people will build your name.",
+    money:"Spending on home will be auspicious. Prosperity will stay.",
+    love:"Marriage or a relationship becoming permanent is indicated. Listen to your heart.",
+    health:"Less sweets, more sleep. Health will improve.",
+    color:"Pink 🩷",food:"Gulab Jamun",month:"June and November"},
+ 7:{theme:"Year of Knowledge & Discovery 🔍",line:"2027 is a year of inner journey. A new skill and new knowledge will set you apart.",
+    career:"Focus on learning, money will follow. Research work will pay off.",
+    money:"Invest thoughtfully. Haste will cause loss.",
+    love:"You will need alone time; explain to your partner, do not fight.",
+    health:"Care for your eyes and sleep. Reduce screen time.",
+    color:"Purple 💜",food:"Filter Coffee",month:"July and October"},
+ 8:{theme:"Year of Money & Power 💰",line:"2027 settles the account of karma — you will receive as much as you have worked. Big decisions will happen this year.",
+    career:"A big responsibility and position may come. Honesty is your strength.",
+    money:"A big jump in income is possible. Keep tax and papers in order.",
+    love:"Give family time amid work, that is the balance.",
+    health:"Do not ignore tiredness. One rest day a week is a must.",
+    color:"Black / Deep Blue 🖤",food:"Butter Chicken",month:"August and January"},
+ 9:{theme:"Year of Completion & New Flight 🕊️",line:"2027 closes one chapter and opens a new one. Drop the old burden and fly light.",
+    career:"Old work will complete and a new direction will appear. Service will build your name.",
+    money:"Old loans or stuck money may return.",
+    love:"Learn to forgive, relationships will become light and sweet.",
+    health:"Relief from old troubles. Yoga will help.",
+    color:"Red ❤️",food:"Litti Chokha",month:"September and March"},
+ 11:{theme:"Master Number — Year of Inspiration ✨",line:"Yours is a master number! In 2027 you will inspire others. Trust your intuition.",
+    career:"New thinking will take you ahead of everyone.",
+    money:"Sudden gains are indicated, but avoid show-off.",
+    love:"A heart connection will deepen. Give words to feelings.",
+    health:"Peace of mind is health. Spend time in nature.",
+    color:"Silver / White 🤍",food:"Mishti Doi",month:"February and November"},
+ 22:{theme:"Master Builder's Year 🏛️",line:"You turn dreams into reality. In 2027 something big will be built — just be patient.",
+    career:"The foundation of a big project or business will be laid. Build a team.",
+    money:"Long-term planning will create big wealth. Avoid small greed.",
+    love:"Your partner will become your biggest support.",
+    health:"Treat the body as a temple — food, sleep and exercise, all three.",
+    color:"Golden 💛",food:"Dal Makhani",month:"April and October"},
+};
+let lang = localStorage.getItem("merasaalLang") || "hi";
+const STR={
+ hi:{sub:"Numerology se jaano tumhara saal kaisa hoga!",name:"Tumhara naam",dob:"Janm tithi (date of birth)",
+     go:"🔮 Mera 2027 Batao",career:"💼 Career",money:"💰 Paisa",love:"❤️ Pyaar / Parivaar",health:"🌿 Sehat",
+     color:"🎨 Lucky Colour",food:"🍽️ Lucky Food",months:"Shubh mahine",life:"LIFE PATH",destiny:"NAAM NUMBER",
+     year:"2027 NUMBER",fb:"Facebook par share",share:"WhatsApp / Share",dl:"⬇️ Card photo download karo"},
+ en:{sub:"Know how your year will be, through numerology!",name:"Your name",dob:"Date of birth",
+     go:"🔮 Tell My 2027",career:"💼 Career",money:"💰 Money",love:"❤️ Love / Family",health:"🌿 Health",
+     color:"🎨 Lucky Colour",food:"🍽️ Lucky Food",months:"Lucky months",life:"LIFE PATH",destiny:"NAME NUMBER",
+     year:"2027 NUMBER",fb:"Share on Facebook",share:"WhatsApp / Share",dl:"⬇️ Download card photo"},
+};
+function applyLang(){
+  const s=STR[lang];
+  $("subText").textContent=s.sub; $("nameLabel").textContent=s.name;
+  $("dobLabel").textContent=s.dob; $("goBtn").textContent=s.go;
+  $("fbBtn").textContent=s.fb; $("shareBtn").textContent=s.share; $("dlBtn").textContent=s.dl;
+  $("langHi").classList.toggle("active",lang==="hi");
+  $("langEn").classList.toggle("active",lang==="en");
+  localStorage.setItem("merasaalLang",lang);
+  if(current) renderResult();
+}
+$("langHi").onclick=()=>{lang="hi";applyLang();};
+$("langEn").onclick=()=>{lang="en";applyLang();};
+
 let current=null;
 function calculate(){
   const name=$("name").value.trim(), dob=$("dob").value;
@@ -172,9 +275,13 @@ function calculate(){
   const lifePath=reduce(String(y)+String(m)+String(d));
   const destiny=reduce(name.toLowerCase().replace(/[^a-z]/g,"").split("").reduce((a,c)=>a+(LETTER[c]||0),0));
   const personalYear=reduce(reduce(d)+reduce(m)+reduce(2027));
-  const t=THEMES[personalYear]||THEMES[1];
+  const t=(lang==="en"?THEMES_EN:THEMES)[personalYear]||THEMES[1];
   const stars=3+((lifePath+destiny+personalYear)%3);
-  current={name,lifePath,destiny,personalYear,t,stars};
+  current={name,lifePath,destiny,personalYear,stars}; renderResult(); return; }
+function renderResult(){
+  const {name,lifePath,destiny,personalYear,stars}=current;
+  const t=(lang==="en"?THEMES_EN:THEMES)[personalYear]||THEMES[1]; current.t=t;
+  const s=STR[lang];
   $("shareCard").innerHTML=`
     <div class="who">✨ Mera 2027 ✨</div>
     <div class="name">${name}</div>
@@ -182,19 +289,19 @@ function calculate(){
     <div class="stars">${"★".repeat(stars)}${"☆".repeat(5-stars)}</div>
     <p class="line">${t.line}</p>
     <div class="nums">
-      <div class="num"><b>${lifePath}</b><span>LIFE PATH</span></div>
-      <div class="num"><b>${destiny}</b><span>NAAM NUMBER</span></div>
-      <div class="num"><b>${personalYear}</b><span>2027 NUMBER</span></div>
+      <div class="num"><b>${lifePath}</b><span>${s.life}</span></div>
+      <div class="num"><b>${destiny}</b><span>${s.destiny}</span></div>
+      <div class="num"><b>${personalYear}</b><span>${s.year}</span></div>
     </div>
     <div class="grid">
-      <div class="cell"><b>💼 Career</b>${t.career}</div>
-      <div class="cell"><b>💰 Paisa</b>${t.money}</div>
-      <div class="cell"><b>❤️ Pyaar / Parivaar</b>${t.love}</div>
-      <div class="cell"><b>🌿 Sehat</b>${t.health}</div>
-      <div class="cell"><b>🎨 Lucky Colour</b>${t.color}</div>
-      <div class="cell"><b>🍽️ Lucky Food</b>${t.food}</div>
+      <div class="cell"><b>${s.career}</b>${t.career}</div>
+      <div class="cell"><b>${s.money}</b>${t.money}</div>
+      <div class="cell"><b>${s.love}</b>${t.love}</div>
+      <div class="cell"><b>${s.health}</b>${t.health}</div>
+      <div class="cell"><b>${s.color}</b>${t.color}</div>
+      <div class="cell"><b>${s.food}</b>${t.food}</div>
     </div>
-    <p class="line"><b>Shubh mahine:</b> ${t.month}</p>`;
+    <p class="line"><b>${s.months}:</b> ${t.month}</p>`;
   $("result").style.display="block";
   $("result").scrollIntoView({behavior:"smooth"});
   sparkle();
@@ -262,6 +369,7 @@ function wrap(x,text,cx,y,maxW,lh){
   }
   x.fillText(line,cx,y);
 }
+applyLang();
 </script>
 </body>
 </html>
