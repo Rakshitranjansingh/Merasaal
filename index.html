@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mera 2027 — Naam se jaano apna saal ✨</title>
+<meta name="description" content="Apna naam aur janm tithi daalo, numerology se jaano tumhara 2027 kaisa hoga — lucky colour, lucky food, career, paisa, pyaar aur sehat!">
+<meta property="og:title" content="Mera 2027 ✨ Naam se jaano apna saal">
+<meta property="og:description" content="Numerology se jaano tumhara 2027 kaisa hoga. Apna card banao aur share karo!">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;min-height:100dvh;
+    background:radial-gradient(90% 55% at 50% 0%,#7b2cbf55,transparent),
+               linear-gradient(180deg,#1a0533,#3b0a6d 55%,#6d28a8);}
+  .wrap{max-width:480px;margin:0 auto;padding:26px 18px 40px;text-align:center}
+  h1{font-size:42px;line-height:1.1;text-shadow:0 3px 0 #0006}
+  h1 .yr{background:linear-gradient(90deg,#ffd60a,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{opacity:.92;margin:10px 0 22px;font-size:16px}
+  .card{background:#ffffff14;border:1.5px solid #ffffff33;border-radius:22px;padding:20px 16px;
+    backdrop-filter:blur(8px);box-shadow:0 14px 34px #0007}
+  label{display:block;text-align:left;font-weight:700;font-size:14px;margin:12px 2px 6px}
+  input{width:100%;font:inherit;font-size:18px;padding:13px 14px;border-radius:14px;border:2px solid #ffffff44;
+    background:#ffffffee;color:#2a0a4a;outline:none}
+  input:focus{border-color:#ffd60a}
+  .bigBtn{margin-top:20px;width:100%;font:inherit;font-size:21px;font-weight:900;color:#3b0a6d;cursor:pointer;
+    background:linear-gradient(180deg,#ffe45e,#ffb300);border:3px solid #b8860b;border-radius:999px;
+    padding:14px;box-shadow:0 5px 0 #b8860b}
+  .bigBtn:active{transform:translateY(3px);box-shadow:0 2px 0 #b8860b}
+  #result{display:none;margin-top:22px}
+  #shareCard{border-radius:22px;padding:24px 18px;color:#2a0a4a;text-align:center;
+    background:linear-gradient(160deg,#fff7e0,#ffe3ae 55%,#ffd98a);box-shadow:0 14px 34px #0008}
+  #shareCard .who{font-size:15px;font-weight:700;opacity:.75}
+  #shareCard .name{font-size:32px;font-weight:900;line-height:1.15}
+  #shareCard .theme{font-size:21px;font-weight:900;color:#c2410c;margin:8px 0 4px}
+  #shareCard .line{font-size:15.5px;line-height:1.5;margin:8px 0}
+  .nums{display:flex;gap:8px;justify-content:center;margin:14px 0}
+  .num{flex:1;background:#fff;border:2px solid #f0a840;border-radius:16px;padding:8px 2px}
+  .num b{font-size:26px;display:block;color:#7b2cbf}
+  .num span{font-size:11px;font-weight:800;opacity:.7}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;text-align:left}
+  .cell{background:#ffffffb8;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.45}
+  .cell b{display:block;font-size:13px;color:#7b2cbf}
+  .stars{font-size:19px;letter-spacing:3px;color:#f59e0b}
+  .btnRow{display:flex;gap:10px;margin-top:16px}
+  .btnRow button{flex:1;font:inherit;font-weight:900;font-size:16px;border-radius:999px;padding:13px 6px;cursor:pointer;border:3px solid}
+  #fbBtn{background:#1877f2;color:#fff;border-color:#0d4fa8;box-shadow:0 4px 0 #0d4fa8}
+  #shareBtn{background:#25d366;color:#fff;border-color:#128c4a;box-shadow:0 4px 0 #128c4a}
+  #dlBtn{background:#fff;color:#3b0a6d;border-color:#c9a7eb;box-shadow:0 4px 0 #c9a7eb;width:100%;margin-top:10px;
+    font:inherit;font-weight:900;font-size:16px;border-radius:999px;padding:13px;cursor:pointer}
+  .note{font-size:12.5px;opacity:.75;margin-top:18px;line-height:1.5}
+  .sparkle{position:fixed;pointer-events:none;animation:fall linear forwards;z-index:5}
+  @keyframes fall{to{transform:translateY(110dvh) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>✨ Mera <span class="yr">2027</span> ✨</h1>
+  <p class="sub">Numerology se jaano tumhara saal kaisa hoga!</p>
+
+  <div class="card" id="heroCard" role="button" tabindex="0"
+       style="cursor:pointer;padding:34px 18px;background:linear-gradient(160deg,#ffffff26,#ffffff10)">
+    <div style="font-size:56px">🔮</div>
+    <div style="font-size:27px;font-weight:900;line-height:1.25;margin:10px 0 6px">
+      What is there for you in 2027?</div>
+    <div style="opacity:.92">2027 mein tumhare liye kya hai?<br>Naam aur janm tithi se jaano ✨</div>
+    <button class="bigBtn" style="pointer-events:none">👉 Yahan Tap Karo</button>
+  </div>
+
+  <div class="card" id="formCard" style="display:none">
+    <label for="name">Tumhara naam</label>
+    <input id="name" type="text" placeholder="Jaise: Rakshit" autocomplete="name">
+    <label for="dob">Janm tithi (date of birth)</label>
+    <input id="dob" type="date">
+    <button class="bigBtn" id="goBtn">🔮 Mera 2027 Batao</button>
+  </div>
+
+  <div id="result">
+    <div id="shareCard"></div>
+    <div class="btnRow">
+      <button id="fbBtn">Facebook par share</button>
+      <button id="shareBtn">WhatsApp / Share</button>
+    </div>
+    <button id="dlBtn">⬇️ Card photo download karo</button>
+  </div>
+
+  <p class="note" style="font-size:15px;opacity:1">
+    🍽️ Saal ki shuruaat meethi karo — <a href="https://rakshitranjansingh.github.io/Foodclash/"
+    style="color:#ffd60a;font-weight:900">Foodclash game khelo</a> (muft hai!)</p>
+  <p class="note">Ye sirf manoranjan ke liye hai — numerology ek prachin vishwas hai,
+  bhavishya tumhare karmon se banta hai. Mehnat karo, 2027 tumhara hoga! 💪</p>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const reduce=n=>{ while(n>9 && n!==11 && n!==22) n=String(n).split("").reduce((a,c)=>a+ +c,0); return n; };
+const LETTER={a:1,b:2,c:3,d:4,e:5,f:6,g:7,h:8,i:9,j:1,k:2,l:3,m:4,n:5,o:6,p:7,q:8,r:9,s:1,t:2,u:3,v:4,w:5,x:6,y:7,z:8};
+const THEMES={
+ 1:{theme:"Nayi Shuruaat ka Saal 🚀",line:"2027 mein tum leader banke ubhroge. Jo kaam saalon se soch rahe the, uski neev isi saal padegi.",
+    career:"Nayi zimmedari ya nayi shuruaat ka yog hai. Pehla kadam tumhe hi uthana hoga.",
+    money:"Aamdani ke naye raaste khulenge, lekin pehle 3 mahine kharch sambhal ke.",
+    love:"Rishte mein tumhari baat ko mahatva milega. Ahankar se bacho.",
+    health:"Energy bharpur rahegi. Neend poori karo, bas yahi dawa hai.",
+    color:"Narangi 🧡",food:"Aloo Paratha",month:"March aur November"},
+ 2:{theme:"Sabr aur Santulan ka Saal 🌙",line:"2027 tumhe sikhaega ki har cheez ka sahi samay hota hai. Partnership aur team work se jeet milegi.",
+    career:"Akele se zyada saath milkar kaam banege. Ek purana dost kaam aayega.",
+    money:"Dheere-dheere bachat badhegi. Udhaar dene se bacho.",
+    love:"Pyaar mein gehraai aayegi. Sunna seekho, rishte khud sudhrenge.",
+    health:"Man shaant rakhna sabse badi sehat hai. Dhyaan/meditation fayda dega.",
+    color:"Safed 🤍",food:"Idli Sambar",month:"February aur October"},
+ 3:{theme:"Naam aur Pehchan ka Saal 🌟",line:"2027 mein tumhari awaaz suni jayegi. Creative kaam, bolna, likhna — jahan khade hoge, chamkoge.",
+    career:"Promotion ya pehchan ka yog hai. Apna kaam dikhao, chhupao mat.",
+    money:"Kharch bhi hoga, kamai bhi. Dikhave par paisa mat udao.",
+    love:"Hansmukh swabhav sabko kheenchega. Naye log jeevan mein aayenge.",
+    health:"Pet ka dhyaan rakho, bahar ka khana kam karo.",
+    color:"Peela 💛",food:"Jalebi",month:"April aur December"},
+ 4:{theme:"Mehnat ka Phal Wala Saal 🧱",line:"2027 neev mazboot karne ka saal hai. Jo mehnat ab karoge, wo saalon tak kaam aayegi.",
+    career:"System aur discipline se safalta milegi. Shortcut se bacho.",
+    money:"Ghar, zameen ya lambi bachat ke liye shubh saal hai.",
+    love:"Rishta zimmedari se gehra hoga. Waqt dena hi pyaar hai.",
+    health:"Kamar aur ghutno ka dhyaan rakho. Roz chalna aadat banao.",
+    color:"Hara 💚",food:"Dal Bati",month:"January aur September"},
+ 5:{theme:"Badlav aur Safar ka Saal ✈️",line:"2027 mein zindagi karvat legi — nayi jagah, naya kaam ya naya safar. Badlav se darna mat, wahi tumhari jeet hai.",
+    career:"Job badlav ya transfer ka yog hai. Risk soch-samajh kar lo.",
+    money:"Paisa aayega-jayega. Ek hissa alag bacha kar rakho.",
+    love:"Romance mein romanch hoga. Ek dusre ko azaadi do.",
+    health:"Safar mein khana-peena sambhalo. Paani zyada piyo.",
+    color:"Neela 💙",food:"Vada Pav",month:"May aur August"},
+ 6:{theme:"Parivaar aur Pyaar ka Saal ❤️",line:"2027 ghar-parivaar ke naam rahega. Rishte judenge, ghar mein khushiyan aayengi.",
+    career:"Kaam mein sthirta aayegi. Logo ki madad karne se naam hoga.",
+    money:"Ghar par kharch hoga lekin shubh hoga. Lakshmi ka vaas rahega.",
+    love:"Shaadi ya rishte pakke hone ka yog hai. Dil ki suno.",
+    health:"Meetha kam, neend zyada. Sehat sudhregi.",
+    color:"Gulabi 🩷",food:"Gulab Jamun",month:"June aur November"},
+ 7:{theme:"Gyaan aur Khoj ka Saal 🔍",line:"2027 andar ki yatra ka saal hai. Nayi skill, naya gyaan tumhe sabse alag khada karega.",
+    career:"Seekhne par dhyaan do, paisa khud peeche aayega. Research wala kaam phal dega.",
+    money:"Soch-samajh kar nivesh karo. Jaldbazi mein nuksaan hai.",
+    love:"Akele waqt ki zarurat padegi, saathi ko samjhao, ladho mat.",
+    health:"Aankhon aur neend ka dhyaan rakho. Screen kam karo.",
+    color:"Baingani 💜",food:"Filter Coffee",month:"July aur October"},
+ 8:{theme:"Paisa aur Power ka Saal 💰",line:"2027 karm ka hisaab wala saal hai — jitni mehnat ki hai, utna phal milega. Bade faisle isi saal honge.",
+    career:"Badi zimmedari aur bada pad mil sakta hai. Imandari hi taakat hai.",
+    money:"Aamdani mein bada uchhaal sambhav hai. Tax/kagaz sambhal ke rakho.",
+    love:"Kaam ke beech parivaar ko waqt do, yahi santulan hai.",
+    health:"Thakan ko nazarandaz mat karo. Hafta mein ek din aaram pakka.",
+    color:"Kala / Gehra Neela 🖤",food:"Butter Chicken",month:"August aur January"},
+ 9:{theme:"Poornata aur Nayi Udaan ka Saal 🕊️",line:"2027 ek adhyay band karke naya kholne ka saal hai. Purana bojh chhodo, halke hokar udo.",
+    career:"Purana kaam samaapt hokar nayi disha milegi. Seva bhav se naam hoga.",
+    money:"Purana udhaar ya atka paisa wapas mil sakta hai.",
+    love:"Maaf karna seekho, rishte halke aur meethe honge.",
+    health:"Purani takleef se rahat milegi. Yoga fayda dega.",
+    color:"Laal ❤️",food:"Litti Chokha",month:"September aur March"},
+ 11:{theme:"Master Number — Prerna ka Saal ✨",line:"Tumhara number master number hai! 2027 mein tum dusron ke liye prerna banoge. Antargyaan par bharosa rakho.",
+    career:"Nayi soch wala kaam tumhe sabse aage le jayega.",
+    money:"Achanak labh ka yog hai, lekin dikhava mat karo.",
+    love:"Dil ka rishta gehra hoga. Bhavnaon ko shabd do.",
+    health:"Man ki shaanti hi sehat hai. Prakriti ke paas waqt bitao.",
+    color:"Chandi / Safed 🤍",food:"Mishti Doi",month:"February aur November"},
+ 22:{theme:"Master Builder ka Saal 🏛️",line:"Tum sapne ko haqeeqat banane walon mein se ho. 2027 mein bada kaam khada hoga — bas dhairya rakho.",
+    career:"Bada project ya business ki neev padegi. Team banao.",
+    money:"Lambi yojana se bada paisa banega. Chhote lalach se bacho.",
+    love:"Saathi tumhara sabse bada sahara banega.",
+    health:"Shareer ko mandir samjho — khana, neend, vyayam teeno.",
+    color:"Sunehra 💛",food:"Dal Makhani",month:"April aur October"},
+};
+let current=null;
+function calculate(){
+  const name=$("name").value.trim(), dob=$("dob").value;
+  if(!name){ alert("Pehle apna naam likho 🙂"); return; }
+  if(!dob){ alert("Janm tithi chuno 🙂"); return; }
+  const [y,m,d]=dob.split("-").map(Number);
+  const lifePath=reduce(String(y)+String(m)+String(d));
+  const destiny=reduce(name.toLowerCase().replace(/[^a-z]/g,"").split("").reduce((a,c)=>a+(LETTER[c]||0),0));
+  const personalYear=reduce(reduce(d)+reduce(m)+reduce(2027));
+  const t=THEMES[personalYear]||THEMES[1];
+  const stars=3+((lifePath+destiny+personalYear)%3);
+  current={name,lifePath,destiny,personalYear,t,stars};
+  $("shareCard").innerHTML=`
+    <div class="who">✨ Mera 2027 ✨</div>
+    <div class="name">${name}</div>
+    <div class="theme">${t.theme}</div>
+    <div class="stars">${"★".repeat(stars)}${"☆".repeat(5-stars)}</div>
+    <p class="line">${t.line}</p>
+    <div class="nums">
+      <div class="num"><b>${lifePath}</b><span>LIFE PATH</span></div>
+      <div class="num"><b>${destiny}</b><span>NAAM NUMBER</span></div>
+      <div class="num"><b>${personalYear}</b><span>2027 NUMBER</span></div>
+    </div>
+    <div class="grid">
+      <div class="cell"><b>💼 Career</b>${t.career}</div>
+      <div class="cell"><b>💰 Paisa</b>${t.money}</div>
+      <div class="cell"><b>❤️ Pyaar / Parivaar</b>${t.love}</div>
+      <div class="cell"><b>🌿 Sehat</b>${t.health}</div>
+      <div class="cell"><b>🎨 Lucky Colour</b>${t.color}</div>
+      <div class="cell"><b>🍽️ Lucky Food</b>${t.food}</div>
+    </div>
+    <p class="line"><b>Shubh mahine:</b> ${t.month}</p>`;
+  $("result").style.display="block";
+  $("result").scrollIntoView({behavior:"smooth"});
+  sparkle();
+}
+function sparkle(){
+  for(let i=0;i<40;i++){
+    const s=document.createElement("div"); s.className="sparkle";
+    s.textContent=["✨","⭐","🎉","💫"][i%4];
+    s.style.left=Math.random()*100+"vw"; s.style.top="-40px";
+    s.style.fontSize=(16+Math.random()*22)+"px";
+    s.style.animationDuration=(2+Math.random()*2.5)+"s";
+    document.body.appendChild(s); setTimeout(()=>s.remove(),4800);
+  }
+}
+function shareText(){
+  if(!current) return "";
+  return `✨ Mera 2027 ✨\n${current.name} — ${current.t.theme}\n${current.t.line}\nLucky colour: ${current.t.color} | Lucky food: ${current.t.food}\nTum bhi jaano apna 2027!`;
+}
+$("heroCard").onclick=()=>{
+  $("heroCard").style.display="none";
+  $("formCard").style.display="block";
+  $("formCard").scrollIntoView({behavior:"smooth"});
+  setTimeout(()=>$("name").focus(),350);
+};
+$("goBtn").onclick=calculate;
+$("fbBtn").onclick=()=>{
+  const url=encodeURIComponent(location.href);
+  window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${encodeURIComponent(shareText())}`,"_blank");
+};
+$("shareBtn").onclick=async()=>{
+  const text=shareText()+"\n"+location.href;
+  if(navigator.share){ try{ await navigator.share({title:"Mera 2027",text,url:location.href}); }catch(e){} }
+  else window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+};
+$("dlBtn").onclick=()=>{
+  if(!current) return;
+  const c=document.createElement("canvas"); c.width=1080; c.height=1350;
+  const x=c.getContext("2d"), t=current.t;
+  const g=x.createLinearGradient(0,0,1080,1350);
+  g.addColorStop(0,"#fff7e0"); g.addColorStop(.55,"#ffe3ae"); g.addColorStop(1,"#ffd98a");
+  x.fillStyle=g; x.fillRect(0,0,1080,1350);
+  x.textAlign="center"; x.fillStyle="#2a0a4a";
+  x.font="700 44px system-ui"; x.fillText("✨ Mera 2027 ✨",540,110);
+  x.font="900 84px system-ui"; x.fillText(current.name,540,220);
+  x.fillStyle="#c2410c"; x.font="900 52px system-ui";
+  wrap(x,t.theme,540,310,940,64);
+  x.fillStyle="#2a0a4a"; x.font="42px system-ui";
+  wrap(x,t.line,540,470,920,56);
+  x.font="900 44px system-ui";
+  x.fillText(`Life Path ${current.lifePath}  •  Naam ${current.destiny}  •  2027: ${current.personalYear}`,540,760);
+  x.font="42px system-ui";
+  x.fillText(`🎨 Lucky Colour: ${t.color}`,540,860);
+  x.fillText(`🍽️ Lucky Food: ${t.food}`,540,940);
+  x.fillText(`📅 Shubh Mahine: ${t.month}`,540,1020);
+  x.font="700 38px system-ui"; x.fillStyle="#7b2cbf";
+  x.fillText("Tum bhi jaano apna 2027!",540,1180);
+  const a=document.createElement("a");
+  a.download="mera-2027.png"; a.href=c.toDataURL("image/png"); a.click();
+};
+function wrap(x,text,cx,y,maxW,lh){
+  const words=text.split(" "); let line="";
+  for(const w of words){
+    if(x.measureText(line+" "+w).width>maxW){ x.fillText(line,cx,y); y+=lh; line=w; }
+    else line=line?line+" "+w:w;
+  }
+  x.fillText(line,cx,y);
+}
+</script>
+</body>
+</html>
