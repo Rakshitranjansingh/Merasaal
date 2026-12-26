@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meri Kundli 2027 — Grah tumhare baare mein kya kehte hain?</title>
+<meta name="description" content="Naam, janm tithi, samay aur sheher daalo — apni kundli, dasha aur 2027 ka gochar jaano.">
+<meta property="og:title" content="🪐 Meri Kundli 2027">
+<meta property="og:description" content="Tumhare grah 2027 ke baare mein kya kehte hain? Apni kundli banao aur share karo!">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;min-height:100dvh;
+    background:radial-gradient(90% 55% at 50% 0%,#b4530955,transparent),
+               linear-gradient(180deg,#1c0a00,#4a1a05 55%,#7c2d12);}
+  .wrap{max-width:480px;margin:0 auto;padding:26px 18px 40px;text-align:center}
+  h1{font-size:38px;line-height:1.12;text-shadow:0 3px 0 #0006}
+  h1 .yr{background:linear-gradient(90deg,#ffd60a,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{opacity:.92;margin:10px 0 20px;font-size:16px}
+  .card{background:#ffffff14;border:1.5px solid #ffffff33;border-radius:22px;padding:20px 16px;
+    backdrop-filter:blur(8px);box-shadow:0 14px 34px #0007}
+  label{display:block;text-align:left;font-weight:700;font-size:14px;margin:12px 2px 6px}
+  input,select{width:100%;max-width:100%;min-width:0;font:inherit;font-size:17px;padding:12px 14px;
+    border-radius:14px;border:2px solid #ffffff44;background:#ffffffee;color:#3a1503;outline:none}
+  input[type="date"],input[type="time"]{-webkit-appearance:none;appearance:none;text-align:left}
+  .row{display:flex;gap:10px}.row>div{flex:1;min-width:0}
+  .bigBtn{margin-top:20px;width:100%;font:inherit;font-size:20px;font-weight:900;color:#4a1a05;cursor:pointer;
+    background:linear-gradient(180deg,#ffe45e,#ffb300);border:3px solid #b8860b;border-radius:999px;
+    padding:14px;box-shadow:0 5px 0 #b8860b}
+  .bigBtn:active{transform:translateY(3px);box-shadow:0 2px 0 #b8860b}
+  #wait{display:none;padding:44px 10px}
+  #wait .orbit{font-size:58px;animation:spin 2.2s linear infinite;display:inline-block}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #waitText{font-size:18px;font-weight:700;margin-top:14px}
+  #result{display:none;margin-top:22px}
+  #summaryCard{border-radius:22px;padding:24px 18px;color:#3a1503;
+    background:linear-gradient(160deg,#fff7e0,#ffe3ae 55%,#ffd98a);box-shadow:0 14px 34px #0008}
+  #summaryCard .who{font-size:14px;font-weight:800;opacity:.7}
+  #summaryCard .name{font-size:30px;font-weight:900;line-height:1.15}
+  #summaryCard .identity{font-size:16.5px;font-weight:700;margin:8px 0}
+  #summaryCard .headline{font-size:21px;font-weight:900;color:#c2410c;margin:10px 0}
+  .starsRow{display:flex;justify-content:space-around;margin:14px 0;font-size:14px;font-weight:800}
+  .starsRow .st{color:#f59e0b;font-size:16px;letter-spacing:1px;display:block;margin-top:2px}
+  .special{background:#ffffffb8;border-radius:14px;padding:11px 12px;font-size:15px;line-height:1.5;margin-top:10px}
+  .btnRow{display:flex;gap:10px;margin-top:16px}
+  .btnRow button{flex:1;font:inherit;font-weight:900;font-size:15px;border-radius:999px;padding:13px 6px;cursor:pointer;border:3px solid}
+  #fbBtn{background:#1877f2;color:#fff;border-color:#0d4fa8;box-shadow:0 4px 0 #0d4fa8}
+  #shareBtn{background:#25d366;color:#fff;border-color:#128c4a;box-shadow:0 4px 0 #128c4a}
+  #dlBtn{background:#fff;color:#4a1a05;border-color:#e8b07a;box-shadow:0 4px 0 #e8b07a;width:100%;margin-top:10px;
+    font:inherit;font-weight:900;font-size:16px;border-radius:999px;padding:13px;cursor:pointer}
+  #moreBtn{margin-top:22px}
+  #details{display:none;margin-top:18px;text-align:left}
+  .detailCard{background:#fff8ec;color:#3a1503;border-radius:20px;padding:18px 16px;margin-bottom:16px;
+    box-shadow:0 10px 26px #0007}
+  .detailCard h3{font-size:19px;margin-bottom:6px}
+  .detailCard p{font-size:15px;line-height:1.55;margin:8px 0}
+  .detailCard svg{display:block;margin:12px auto;max-width:100%}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+  th,td{padding:7px 6px;border-bottom:1px solid #f0d9ae;text-align:left}
+  th{color:#b45309}
+  .note{font-size:12.5px;opacity:.78;margin-top:18px;line-height:1.5}
+  a{color:#ffd60a;font-weight:800}
+  #langBar{margin-top:26px;display:flex;gap:10px;justify-content:center}
+  #langBar button{font:inherit;font-weight:800;padding:10px 22px;border-radius:999px;
+    border:2px solid #ffffff66;background:#ffffff14;color:#fff;cursor:pointer}
+  #langBar button.active{background:#ffd60a;color:#4a1a05;border-color:#ffd60a}
+  .sparkle{position:fixed;pointer-events:none;animation:fall linear forwards;z-index:5}
+  @keyframes fall{to{transform:translateY(110dvh) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🪐 Meri Kundli <span class="yr">2027</span></h1>
+  <p class="sub" id="subText">Tumhare grah 2027 ke baare mein kya kehte hain?</p>
+
+  <div class="card" id="formCard">
+    <label for="name" id="nameLabel">Tumhara naam</label>
+    <input id="name" type="text" placeholder="Mohit Ranjan" autocomplete="name">
+    <div class="row">
+      <div>
+        <label for="dob" id="dobLabel">Janm tithi</label>
+        <input id="dob" type="date">
+      </div>
+      <div>
+        <label for="tob" id="tobLabel">Janm samay</label>
+        <input id="tob" type="time">
+      </div>
+    </div>
+    <label for="city" id="cityLabel">Janm sheher</label>
+    <select id="city"></select>
+    <button class="bigBtn" id="goBtn">🪐 Meri Kundli Banao</button>
+  </div>
+
+  <div id="wait">
+    <div class="orbit">🪐</div>
+    <div id="waitText"></div>
+  </div>
+
+  <div id="result">
+    <div id="summaryCard"></div>
+    <div class="btnRow">
+      <button id="fbBtn">Facebook par share</button>
+      <button id="shareBtn">WhatsApp / Share</button>
+    </div>
+    <button id="dlBtn">⬇️ Card photo download karo</button>
+    <button class="bigBtn" id="moreBtn">🔍 Aur gehraai mein dekho</button>
+    <div id="details"></div>
+  </div>
+
+  <p class="note" id="noteText">Kundli graho ki asal sthiti se banti hai; uska matlab paramparik jyotish ke
+  hisaab se diya gaya hai — ye manoranjan aur jaankari ke liye hai, bhavishya tumhare karmon se banta hai. 💪<br>
+  <a href="./">✨ Mera 2027 (Numerology)</a> · <a href="https://rakshitranjansingh.github.io/Foodclash/">🍽️ Foodclash game</a></p>
+
+  <div id="langBar">
+    <button id="langHi">हिंदी</button>
+    <button id="langEn">English</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const D2R=Math.PI/180, norm=x=>((x%360)+360)%360;
+let lang=localStorage.getItem("merasaalLang")||"hi";
+
+const CITIES=[
+ ["Delhi",28.61,77.21],["Mumbai",19.08,72.88],["Kolkata",22.57,88.36],["Chennai",13.08,80.27],
+ ["Bengaluru",12.97,77.59],["Hyderabad",17.39,78.49],["Pune",18.52,73.86],["Ahmedabad",23.02,72.57],
+ ["Jaipur",26.91,75.79],["Lucknow",26.85,80.95],["Kanpur",26.45,80.33],["Patna",25.59,85.14],
+ ["Indore",22.72,75.86],["Bhopal",23.26,77.41],["Nagpur",21.15,79.09],["Surat",21.17,72.83],
+ ["Varanasi",25.32,82.99],["Agra",27.18,78.01],["Meerut",28.98,77.71],["Noida / Greater Noida",28.54,77.39],
+ ["Ghaziabad",28.67,77.45],["Faridabad",28.41,77.31],["Gurugram",28.46,77.03],["Chandigarh",30.73,76.78],
+ ["Dehradun",30.32,78.03],["Haridwar",29.95,78.16],["Amritsar",31.63,74.87],["Ludhiana",30.90,75.86],
+ ["Jodhpur",26.24,73.02],["Udaipur",24.59,73.71],["Raipur",21.25,81.63],["Ranchi",23.34,85.31],
+ ["Bhubaneswar",20.30,85.82],["Guwahati",26.14,91.74],["Kochi",9.93,76.27],["Thiruvananthapuram",8.52,76.94],
+ ["Coimbatore",11.02,76.96],["Madurai",9.93,78.12],["Mysuru",12.30,76.64],["Vijayawada",16.51,80.63],
+ ["Visakhapatnam",17.69,83.22],["Nashik",19.99,73.79],["Rajkot",22.30,70.80],["Vadodara",22.31,73.18],
+ ["Gaya",24.80,85.00],["Nawada",24.88,85.54],["Muzaffarpur",26.12,85.36],["Gorakhpur",26.76,83.37],
+ ["Prayagraj",25.44,81.85],["Jabalpur",23.18,79.99],["Gwalior",26.22,78.18],["Srinagar",34.08,74.80],
+ ["Jammu",32.73,74.87],["Shimla",31.10,77.17],["Panaji (Goa)",15.49,73.83],["Other / Paas ka sheher (Delhi)",28.61,77.21]
+];
+$("city").innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join("");
+
+const RASHI_HI=["Mesh","Vrishabh","Mithun","Karka","Simha","Kanya","Tula","Vrishchik","Dhanu","Makar","Kumbh","Meen"];
+const RASHI_EN=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+const NAK=["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha",
+ "Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha",
+ "Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
+const GRAHA=[
+ {id:"surya",hi:"Surya",en:"Sun",short:"Su",years:6},
+ {id:"chandra",hi:"Chandra",en:"Moon",short:"Ch",years:10},
+ {id:"mangal",hi:"Mangal",en:"Mars",short:"Ma",years:7},
+ {id:"budh",hi:"Budh",en:"Mercury",short:"Bu",years:17},
+ {id:"guru",hi:"Guru",en:"Jupiter",short:"Gu",years:16},
+ {id:"shukra",hi:"Shukra",en:"Venus",short:"Shu",years:20},
+ {id:"shani",hi:"Shani",en:"Saturn",short:"Sha",years:19},
+ {id:"rahu",hi:"Rahu",en:"Rahu",short:"Ra",years:18},
+ {id:"ketu",hi:"Ketu",en:"Ketu",short:"Ke",years:7},
+];
+const DASHA_ORDER=["ketu","shukra","surya","chandra","mangal","rahu","guru","shani","budh"];
+const gname=id=>{const g=GRAHA.find(x=>x.id===id);return lang==="en"?g.en:g.hi;};
+const rashiName=i=>lang==="en"?RASHI_EN[i]:RASHI_HI[i];
+
+/* ---- astronomy: low-precision planetary longitudes (Meeus-style elements) ---- */
+function julianDay(date){ return date.getTime()/86400000 + 2440587.5; }
+const ELEMENTS={ // a(AU), e, I(deg), L(deg), longPeri, longNode + rates per Julian century
+ mercury:[0.38709927,0.20563593,7.00497902,252.25032350,77.45779628,48.33076593,0.00000037,0.00001906,-0.00594749,149472.67411175,0.16047689,-0.12534081],
+ venus:[0.72333566,0.00677672,3.39467605,181.97909950,131.60246718,76.67984255,0.00000390,-0.00004107,-0.00078890,58517.81538729,0.00268329,-0.27769418],
+ earth:[1.00000261,0.01671123,-0.00001531,100.46457166,102.93768193,0.0,0.00000562,-0.00004392,-0.01294668,35999.37244981,0.32327364,0.0],
+ mars:[1.52371034,0.09339410,1.84969142,-4.55343205,-23.94362959,49.55953891,0.00001847,0.00007882,-0.00813131,19140.30268499,0.44441088,-0.29257343],
+ jupiter:[5.20288700,0.04838624,1.30439695,34.39644051,14.72847983,100.47390909,-0.00011607,-0.00013253,-0.00183714,3034.74612775,0.21252668,0.20469106],
+ saturn:[9.53667594,0.05386179,2.48599187,49.95424423,92.59887831,113.66242448,-0.00125060,-0.00050991,0.00193609,1222.49362201,-0.41897216,-0.28867794],
+};
+function helioXYZ(el,T){
+  const a=el[0]+el[6]*T, e=el[1]+el[7]*T, I=(el[2]+el[8]*T)*D2R,
+        L=norm(el[3]+el[9]*T), peri=el[4]+el[10]*T, node=(el[5]+el[11]*T)*D2R;
+  const w=(peri-(el[5]+el[11]*T))*D2R;
+  let M=norm(L-peri)*D2R, E=M+e*Math.sin(M);
+  for(let i=0;i<8;i++) E=E-(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+  const xp=a*(Math.cos(E)-e), yp=a*Math.sqrt(1-e*e)*Math.sin(E);
+  const cw=Math.cos(w),sw=Math.sin(w),cO=Math.cos(node),sO=Math.sin(node),cI=Math.cos(I),sI=Math.sin(I);
+  return [ (cw*cO-sw*sO*cI)*xp + (-sw*cO-cw*sO*cI)*yp,
+           (cw*sO+sw*cO*cI)*xp + (-sw*sO+cw*cO*cI)*yp,
+           (sw*sI)*xp + (cw*sI)*yp ];
+}
+function moonLongitude(T){
+  const L=norm(218.3164477+481267.88123421*T);
+  const D=norm(297.8501921+445267.1114034*T)*D2R;
+  const M=norm(357.5291092+35999.0502909*T)*D2R;
+  const Mp=norm(134.9633964+477198.8675055*T)*D2R;
+  const F=norm(93.2720950+483202.0175233*T)*D2R;
+  return norm(L + 6.289*Math.sin(Mp) + 1.274*Math.sin(2*D-Mp) + 0.658*Math.sin(2*D)
+    + 0.214*Math.sin(2*Mp) - 0.186*Math.sin(M) - 0.114*Math.sin(2*F));
+}
+function ayanamsa(date){
+  const y=date.getUTCFullYear()+(date.getUTCMonth())/12;
+  return 23.853 + 0.013969*(y-2000); // Lahiri approx
+}
+function planetLongitudes(date){ // sidereal longitudes
+  const jd=julianDay(date), T=(jd-2451545.0)/36525;
+  const earth=helioXYZ(ELEMENTS.earth,T);
+  const geo=el=>{const p=helioXYZ(el,T);
+    return norm(Math.atan2(p[1]-earth[1],p[0]-earth[0])/D2R);};
+  const sun=norm(Math.atan2(-earth[1],-earth[0])/D2R);
+  const rahu=norm(125.04452-1934.136261*T);
+  const trop={surya:sun,chandra:moonLongitude(T),mangal:geo(ELEMENTS.mars),
+    budh:geo(ELEMENTS.mercury),guru:geo(ELEMENTS.jupiter),shukra:geo(ELEMENTS.venus),
+    shani:geo(ELEMENTS.saturn),rahu:rahu,ketu:norm(rahu+180)};
+  const ay=ayanamsa(date), out={};
+  for(const k in trop) out[k]=norm(trop[k]-ay);
+  return out;
+}
+function ascendant(date,lat,lon){
+  const jd=julianDay(date), T=(jd-2451545.0)/36525;
+  let gmst=norm(280.46061837+360.98564736629*(jd-2451545)+0.000387933*T*T);
+  const lst=norm(gmst+lon)*D2R, eps=23.4393*D2R, phi=lat*D2R;
+  let asc=Math.atan2(Math.cos(lst),-(Math.sin(lst)*Math.cos(eps)+Math.tan(phi)*Math.sin(eps)))/D2R;
+  return norm(norm(asc)-ayanamsa(date));
+}
+const signOf=lon=>Math.floor(norm(lon)/30);
+function navamsaSign(lon){
+  const sign=signOf(lon), part=Math.floor((norm(lon)%30)/(30/9));
+  const start=[0,9,6,3][sign%4]; // movable, fixed, dual pattern via element groups
+  const base = sign%3===0?sign : sign%3===1?(sign+8)%12 : (sign+4)%12;
+  return (base+part)%12;
+}
+function dashaInfo(moonLon,birthDate){
+  const nakSize=360/27, nakIdx=Math.floor(norm(moonLon)/nakSize);
+  const frac=(norm(moonLon)%nakSize)/nakSize;
+  const startLord=DASHA_ORDER[nakIdx%9];
+  const years=id=>GRAHA.find(g=>g.id===id).years;
+  let cursor=new Date(birthDate.getTime()-(frac*years(startLord))*365.25*86400000);
+  const periods=[]; let idx=DASHA_ORDER.indexOf(startLord);
+  for(let i=0;i<9;i++){
+    const lord=DASHA_ORDER[(idx+i)%9];
+    const end=new Date(cursor.getTime()+years(lord)*365.25*86400000);
+    periods.push({lord,start:new Date(cursor),end}); cursor=end;
+  }
+  const at=d=>periods.find(p=>d>=p.start&&d<p.end)||periods[periods.length-1];
+  const antar=(maha,d)=>{
+    let cur=new Date(maha.start), i=DASHA_ORDER.indexOf(maha.lord);
+    for(let k=0;k<9;k++){
+      const lord=DASHA_ORDER[(i+k)%9];
+      const dur=years(maha.lord)*years(lord)/120*365.25*86400000;
+      const end=new Date(cur.getTime()+dur);
+      if(d>=cur&&d<end) return {lord,start:new Date(cur),end};
+      cur=end;
+    }
+    return {lord:maha.lord,start:maha.start,end:maha.end};
+  };
+  return {nakIdx,periods,at,antar};
+}
+
+/* ---- North Indian chart SVG ---- */
+function chartSVG(lagnaSign,placements,title){
+  // house centres in 300x300 diamond chart, house 1 top centre, anticlockwise
+  const C=[[150,72],[72,36],[36,72],[72,150],[36,228],[72,264],[150,228],[228,264],[264,228],[228,150],[264,72],[228,36]];
+  let s=`<svg width="300" height="300" viewBox="0 0 300 300" role="img" aria-label="${title}">
+    <rect x="2" y="2" width="296" height="296" fill="#fffdf5" stroke="#b45309" stroke-width="2.5"/>
+    <path d="M2 2 L298 298 M298 2 L2 298 M150 2 L298 150 L150 298 L2 150 Z" fill="none" stroke="#b45309" stroke-width="1.6"/>`;
+  for(let h=0;h<12;h++){
+    const sign=(lagnaSign+h)%12, [x,y]=C[h];
+    const grahas=placements.filter(p=>p.house===h+1).map(p=>p.short).join(" ");
+    s+=`<text x="${x}" y="${y-8}" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">${sign+1}</text>`;
+    if(grahas) s+=`<text x="${x}" y="${y+12}" text-anchor="middle" font-size="14" font-weight="700" fill="#3a1503">${grahas}</text>`;
+  }
+  return s+"</svg>";
+}
+
+let current=null;
+const STR={
+ hi:{sub:"Tumhare grah 2027 ke baare mein kya kehte hain?",name:"Tumhara naam",dob:"Janm tithi",tob:"Janm samay",
+     city:"Janm sheher",go:"🪐 Meri Kundli Banao",fb:"Facebook par share",share:"WhatsApp / Share",
+     dl:"⬇️ Card photo download karo",more:"🔍 Aur gehraai mein dekho",
+     wait:["Graho ki sthiti dekh rahe hain…","Lagna nikaal rahe hain…","2027 ka gochar jaanch rahe hain…"]},
+ en:{sub:"What do your planets say about 2027?",name:"Your name",dob:"Date of birth",tob:"Time of birth",
+     city:"Birth city",go:"🪐 Make My Kundli",fb:"Share on Facebook",share:"WhatsApp / Share",
+     dl:"⬇️ Download card photo",more:"🔍 See in depth",
+     wait:["Reading planetary positions…","Finding your Lagna…","Checking 2027 transits…"]},
+};
+function applyLang(){
+  const s=STR[lang];
+  $("subText").textContent=s.sub;$("nameLabel").textContent=s.name;$("dobLabel").textContent=s.dob;
+  $("tobLabel").textContent=s.tob;$("cityLabel").textContent=s.city;$("goBtn").textContent=s.go;
+  $("fbBtn").textContent=s.fb;$("shareBtn").textContent=s.share;$("dlBtn").textContent=s.dl;
+  $("moreBtn").textContent=s.more;
+  $("langHi").classList.toggle("active",lang==="hi");
+  $("langEn").classList.toggle("active",lang==="en");
+  localStorage.setItem("merasaalLang",lang);
+  if(current) renderAll();
+}
+$("langHi").onclick=()=>{lang="hi";applyLang();};
+$("langEn").onclick=()=>{lang="en";applyLang();};
+
+function calculate(){
+  const name=$("name").value.trim(), dob=$("dob").value, tob=$("tob").value||"12:00";
+  if(!name){alert(lang==="en"?"Please write your name 🙂":"Pehle apna naam likho 🙂");return;}
+  if(!dob){alert(lang==="en"?"Please choose date of birth 🙂":"Janm tithi chuno 🙂");return;}
+  const [y,m,d]=dob.split("-").map(Number), [hh,mm]=tob.split(":").map(Number);
+  const city=CITIES[+$("city").value];
+  const birthUTC=new Date(Date.UTC(y,m-1,d,hh,mm)-5.5*3600000); // IST
+  const lons=planetLongitudes(birthUTC);
+  const lagnaLon=ascendant(birthUTC,city[1],city[2]);
+  const lagnaSign=signOf(lagnaLon), moonSign=signOf(lons.chandra);
+  const dasha=dashaInfo(lons.chandra,birthUTC);
+  const now=new Date(), y2027=new Date(Date.UTC(2027,6,1));
+  const mahaNow=dasha.at(now), antarNow=dasha.antar(mahaNow,now);
+  const maha27=dasha.at(y2027), antar27=dasha.antar(maha27,y2027);
+  const transit=planetLongitudes(new Date(Date.UTC(2027,0,1,0,0)));
+  const transitMid=planetLongitudes(y2027);
+  current={name,city:city[0],lons,lagnaLon,lagnaSign,moonSign,dasha,mahaNow,antarNow,
+           maha27,antar27,transit,transitMid,birthUTC};
+  // waiting hook
+  $("formCard").style.display="none";$("result").style.display="none";$("wait").style.display="block";
+  const msgs=STR[lang].wait; let i=0; $("waitText").textContent=msgs[0];
+  const iv=setInterval(()=>{i++; if(i<msgs.length)$("waitText").textContent=msgs[i];},900);
+  setTimeout(()=>{clearInterval(iv);$("wait").style.display="none";renderAll();
+    $("result").style.display="block";$("result").scrollIntoView({behavior:"smooth"});sparkle();},2800);
+}
+function houseFrom(sign,base){return ((sign-base)+12)%12+1;}
+function summaryData(c){
+  const jupHouse=houseFrom(signOf(c.transitMid.guru),c.moonSign);
+  const satHouse=houseFrom(signOf(c.transitMid.shani),c.moonSign);
+  const goodJup=[2,5,7,9,11].includes(jupHouse);
+  const sade=[12,1,2].includes(satHouse);
+  const mahaLord=c.maha27.lord;
+  const benefic=["guru","shukra","budh","chandra"].includes(mahaLord);
+  const score=(base,plus)=>Math.max(2,Math.min(5,base+plus));
+  const career=score(3,(goodJup?1:0)+(benefic?1:0)-(sade?1:0));
+  const money=score(3,(goodJup?1:0)+(["shukra","guru"].includes(mahaLord)?1:0));
+  const love=score(3,(["shukra","chandra"].includes(mahaLord)?1:0)+(jupHouse===7?1:0));
+  const gaja=[1,4,7,10].includes(houseFrom(signOf(c.lons.guru),c.moonSign));
+  return {jupHouse,satHouse,goodJup,sade,benefic,career,money,love,gaja};
+}
+function headline(c,s){
+  const en=lang==="en";
+  if(s.goodJup&&s.benefic) return en?"2027 is your year of name and income":"2027 tumhare liye naam aur aamdani ka saal hai";
+  if(s.sade) return en?"2027 asks for patience — and will reward it":"2027 sabr maangega, lekin phal pakka dega";
+  if(s.goodJup) return en?"2027 brings growth and good news":"2027 mein unnati aur shubh samachar ka yog hai";
+  if(s.benefic) return en?"2027 is a year of comfort and relationships":"2027 sukh-suvidha aur rishton ka saal hai";
+  return en?"2027 is a year of steady effort and foundation":"2027 sthir mehnat aur neev mazboot karne ka saal hai";
+}
+const stars=n=>"★".repeat(n)+"☆".repeat(5-n);
+function renderAll(){
+  const c=current, s=summaryData(c), en=lang==="en";
+  const nak=NAK[c.dasha.nakIdx];
+  const pada=Math.floor((norm(c.lons.chandra)%(360/27))/(360/108))+1;
+  const special=s.gaja
+    ? (en?"Your kundli has <b>Gajakesari Yog</b> — a sign of respect, wisdom and success in life."
+         :"Tumhari kundli mein <b>Gajakesari Yog</b> hai — jeevan mein maan, buddhi aur safalta ka sanket.")
+    : s.sade
+    ? (en?"<b>Shani Sade Sati</b> is running — a time of discipline; hard work now builds a strong future."
+         :"<b>Shani ki Sade Sati</b> chal rahi hai — ye anushasan ka samay hai; ab ki mehnat aage ki mazboot neev hai.")
+    : (en?`In 2027, <b>${gname(c.maha27.lord)} Mahadasha</b> and <b>${gname(c.antar27.lord)} Antardasha</b> will run — the season of your life is changing accordingly.`
+         :`2027 mein <b>${gname(c.maha27.lord)} Mahadasha</b> aur <b>${gname(c.antar27.lord)} Antardasha</b> chalegi — jeevan ka mausam usi hisaab se badlega.`);
+  const luckyMonth=["January","February","March","April","May","June","July","August","September","October","November","December"]
+    [(c.lagnaSign+c.moonSign+7)%12];
+  $("summaryCard").innerHTML=`
+    <div class="who">🪐 ${en?"My Kundli 2027":"Meri Kundli 2027"} 🪐</div>
+    <div class="name">${c.name}</div>
+    <div class="identity">${en
+      ?`You are <b>${rashiName(c.lagnaSign)} Lagna, ${rashiName(c.moonSign)} Rashi</b> — birth Nakshatra <b>${nak}</b>`
+      :`Tum <b>${rashiName(c.lagnaSign)} Lagna, ${rashiName(c.moonSign)} Rashi</b> ke ho — janm Nakshatra <b>${nak}</b>`}</div>
+    <div class="headline">${headline(c,s)}</div>
+    <div class="starsRow">
+      <div>💼 ${en?"Career":"Career"}<span class="st">${stars(s.career)}</span></div>
+      <div>💰 ${en?"Money":"Paisa"}<span class="st">${stars(s.money)}</span></div>
+      <div>❤️ ${en?"Love":"Pyaar"}<span class="st">${stars(s.love)}</span></div>
+    </div>
+    <div class="special">${special}</div>
+    <div class="special">📅 ${en?"Your luckiest month in 2027":"2027 mein tumhara sabse shubh mahina"}: <b>${luckyMonth}</b></div>`;
+  renderDetails(c,s,nak,pada);
+}
+function placements(c,baseSign,navamsa){
+  return GRAHA.map(g=>{
+    const sign=navamsa?navamsaSign(c.lons[g.id]):signOf(c.lons[g.id]);
+    return {short:g.short,house:houseFrom(sign,baseSign),sign};
+  });
+}
+function renderDetails(c,s,nak,pada){
+  const en=lang==="en";
+  const rows=GRAHA.map(g=>{
+    const lon=c.lons[g.id], sign=signOf(lon);
+    return `<tr><td><b>${gname(g.id)}</b></td><td>${rashiName(sign)}</td>
+      <td>${houseFrom(sign,c.lagnaSign)}</td><td>${(lon%30).toFixed(1)}°</td></tr>`;
+  }).join("");
+  const fmt=d=>d.toLocaleDateString(en?"en-IN":"hi-IN",{month:"short",year:"numeric"});
+  const sunHouse=houseFrom(signOf(c.lons.surya),c.lagnaSign);
+  const jupFromMoon=s.jupHouse, satFromMoon=s.satHouse;
+  $("details").innerHTML=`
+  <div class="detailCard">
+    <h3>🪐 ${en?"Lagna Kundli (Birth Chart)":"Lagna Kundli (Janm Kundli)"}</h3>
+    <p>${en?"This is your birth chart — where the planets actually were in the sky when you were born. The top-centre box is your Lagna, which is you yourself."
+           :"Ye tumhari janm kundli hai — janm ke samay grah aakash mein jahan the, wahi ismein dikh raha hai. Beech upar wala khana tumhara Lagna hai, jo tum khud ho."}</p>
+    ${chartSVG(c.lagnaSign,placements(c,c.lagnaSign,false),"Lagna Kundli")}
+    <p>${en?`Your <b>Sun is in house ${sunHouse}</b> — ${sunHouse===10?"a sign of name and authority in work.":"it shows where your pride and identity shine most."}`
+           :`Tumhara <b>Suraj ${sunHouse}vein ghar mein</b> hai — ${sunHouse===10?"kaam mein naam aur adhikaar ka yog hai.":"ye batata hai ki tumhari pehchan aur garv kahan sabse zyada chamakta hai."}`}</p>
+    <table><tr><th>${en?"Planet":"Grah"}</th><th>${en?"Sign":"Rashi"}</th><th>${en?"House":"Ghar"}</th><th>Degree</th></tr>${rows}</table>
+    <p>${en?`Lagna: <b>${rashiName(c.lagnaSign)}</b> · Rashi: <b>${rashiName(c.moonSign)}</b> · Nakshatra: <b>${nak}</b> (Pada ${pada})`
+           :`Lagna: <b>${rashiName(c.lagnaSign)}</b> · Rashi: <b>${rashiName(c.moonSign)}</b> · Nakshatra: <b>${nak}</b> (Charan ${pada})`}</p>
+  </div>
+  <div class="detailCard">
+    <h3>⏳ ${en?"Dasha — the season of your life":"Dasha — jeevan ka mausam"}</h3>
+    <p>${en?"Dasha is like the season of life. Each planet runs your life's weather for some years."
+           :"Dasha matlab samay ka mausam. Har grah kuch saalon tak tumhare jeevan ka mausam chalata hai."}</p>
+    <p>${en?`Right now <b>${gname(c.mahaNow.lord)} Mahadasha</b> with <b>${gname(c.antarNow.lord)} Antardasha</b> is running (till ${fmt(c.antarNow.end)}). In 2027 it will be <b>${gname(c.maha27.lord)}–${gname(c.antar27.lord)}</b>.`
+           :`Abhi <b>${gname(c.mahaNow.lord)} Mahadasha</b> mein <b>${gname(c.antarNow.lord)} Antardasha</b> chal rahi hai (${fmt(c.antarNow.end)} tak). 2027 mein <b>${gname(c.maha27.lord)}–${gname(c.antar27.lord)}</b> rahegi.`}</p>
+  </div>
+  <div class="detailCard">
+    <h3>🔭 ${en?"2027 Gochar (Transits)":"2027 Gochar"}</h3>
+    <p>${en?"Gochar means the current movement of planets. In 2027:"
+           :"Gochar matlab graho ki abhi ki chaal. 2027 mein:"}</p>
+    <p>• <b>${en?"Jupiter":"Guru"}</b> ${en?`in house ${jupFromMoon} from your Rashi — ${s.goodJup?"auspicious for growth, income and good news.":"a time to learn and prepare; results build slowly."}`
+           :`tumhari rashi se ${jupFromMoon}vein ghar mein — ${s.goodJup?"unnati, aamdani aur shubh samachar ke liye shubh.":"seekhne aur taiyaari ka samay; phal dheere-dheere banta hai."}`}</p>
+    <p>• <b>${en?"Saturn":"Shani"}</b> ${en?`in house ${satFromMoon} from your Rashi — ${s.sade?"Sade Sati is running; discipline and patience will protect you.":"no Sade Sati; steady effort will give steady results."}`
+           :`tumhari rashi se ${satFromMoon}vein ghar mein — ${s.sade?"Sade Sati chal rahi hai; anushasan aur sabr tumhari raksha karenge.":"Sade Sati nahi hai; sthir mehnat ka sthir phal milega."}`}</p>
+    <p>• <b>Rahu–Ketu</b> ${en?`in houses ${houseFrom(signOf(c.transitMid.rahu),c.moonSign)} and ${houseFrom(signOf(c.transitMid.ketu),c.moonSign)} from your Rashi — sudden changes in those areas of life are possible.`
+           :`tumhari rashi se ${houseFrom(signOf(c.transitMid.rahu),c.moonSign)}vein aur ${houseFrom(signOf(c.transitMid.ketu),c.moonSign)}vein ghar mein — jeevan ke un hisso mein achanak badlav aa sakta hai.`}</p>
+  </div>
+  <div class="detailCard">
+    <h3>🌙 ${en?"Chandra Kundli (Moon Chart)":"Chandra Kundli"}</h3>
+    <p>${en?"This is the chart of the mind. It is made by taking the Moon's sign as the first house — feelings and everyday happiness are read from here."
+           :"Ye man ki kundli hai. Chandra jis rashi mein baitha hai, use pehla ghar maan kar banti hai — bhavnaayein aur roz ka sukh-dukh isse dekha jata hai."}</p>
+    ${chartSVG(c.moonSign,placements(c,c.moonSign,false),"Chandra Kundli")}
+  </div>
+  <div class="detailCard">
+    <h3>💍 ${en?"Navamsa Chart (D9)":"Navamsa Chart (D9)"}</h3>
+    <p>${en?"This is the chart within the chart. Marriage, life partner and the depth of fortune are read from here. Planets strong here give more with age."
+           :"Ye kundli ke andar ki kundli hai. Shaadi, jeevan saathi aur bhagya ki gehrai isse dekhi jati hai. Jo grah yahan mazboot hai, wo umar ke saath aur phal deta hai."}</p>
+    ${chartSVG(navamsaSign(c.lagnaLon),placements(c,navamsaSign(c.lagnaLon),true),"Navamsa")}
+  </div>`;
+}
+function sparkle(){
+  for(let i=0;i<36;i++){
+    const s=document.createElement("div");s.className="sparkle";
+    s.textContent=["✨","⭐","🪐","💫"][i%4];
+    s.style.left=Math.random()*100+"vw";s.style.top="-40px";
+    s.style.fontSize=(16+Math.random()*20)+"px";
+    s.style.animationDuration=(2+Math.random()*2.5)+"s";
+    document.body.appendChild(s);setTimeout(()=>s.remove(),4800);
+  }
+}
+function shareText(){
+  if(!current)return "";
+  const c=current,s=summaryData(c);
+  return `🪐 Meri Kundli 2027 🪐\n${c.name} — ${rashiName(c.lagnaSign)} Lagna, ${rashiName(c.moonSign)} Rashi\n${headline(c,s)}\nTum bhi jaano apni kundli!`;
+}
+$("goBtn").onclick=calculate;
+$("moreBtn").onclick=()=>{
+  const d=$("details"),open=d.style.display==="block";
+  d.style.display=open?"none":"block";
+  if(!open)d.scrollIntoView({behavior:"smooth"});
+};
+$("fbBtn").onclick=()=>{
+  window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}&quote=${encodeURIComponent(shareText())}`,"_blank");
+};
+$("shareBtn").onclick=async()=>{
+  const text=shareText()+"\n"+location.href;
+  if(navigator.share){try{await navigator.share({title:"Meri Kundli 2027",text,url:location.href});}catch(e){}}
+  else window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+};
+$("dlBtn").onclick=()=>{
+  if(!current)return;
+  const c=current,s=summaryData(c);
+  const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;
+  const x=cv.getContext("2d");
+  const g=x.createLinearGradient(0,0,1080,1350);
+  g.addColorStop(0,"#fff7e0");g.addColorStop(.55,"#ffe3ae");g.addColorStop(1,"#ffd98a");
+  x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  x.textAlign="center";x.fillStyle="#3a1503";
+  x.font="700 44px system-ui";x.fillText("🪐 Meri Kundli 2027 🪐",540,110);
+  x.font="900 80px system-ui";x.fillText(c.name,540,220);
+  x.font="700 44px system-ui";
+  x.fillText(`${rashiName(c.lagnaSign)} Lagna · ${rashiName(c.moonSign)} Rashi`,540,300);
+  x.fillStyle="#c2410c";x.font="900 50px system-ui";
+  wrap(x,headline(c,s),540,410,940,62);
+  x.fillStyle="#3a1503";x.font="44px system-ui";
+  x.fillText(`💼 Career ${stars(s.career)}`,540,620);
+  x.fillText(`💰 Paisa ${stars(s.money)}`,540,700);
+  x.fillText(`❤️ Pyaar ${stars(s.love)}`,540,780);
+  x.font="700 40px system-ui";x.fillStyle="#7c2d12";
+  x.fillText("Tum bhi jaano apni kundli — merasaal.in",540,1180);
+  const a=document.createElement("a");a.download="meri-kundli-2027.png";
+  a.href=cv.toDataURL("image/png");a.click();
+};
+function wrap(x,text,cx,y,maxW,lh){
+  const words=text.split(" ");let line="";
+  for(const w of words){
+    if(x.measureText(line+" "+w).width>maxW){x.fillText(line,cx,y);y+=lh;line=w;}
+    else line=line?line+" "+w:w;
+  }
+  x.fillText(line,cx,y);
+}
+applyLang();
+</script>
+</body>
+</html>
