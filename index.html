@@ -281,6 +281,8 @@ $("langEn").onclick=()=>{lang="en";applyLang();};
 
 let current=null;
 function calculate(){
+  try{localStorage.setItem("merasaalNumLast",JSON.stringify(
+    {name:$("name").value,dob:$("dob").value}));}catch(e){}
   const name=$("name").value.trim(), dob=$("dob").value;
   if(!name){ alert("पहले अपना नाम लिखो 🙂"); return; }
   if(!dob){ alert("जन्म तिथि चुनो 🙂"); return; }
@@ -399,6 +401,8 @@ function wrap(x,text,cx,y,maxW,lh){
   }
   x.fillText(line,cx,y);
 }
+(function(){try{const x=JSON.parse(localStorage.getItem("merasaalNumLast")||"null");
+  if(x){$("name").value=x.name||"";$("dob").value=x.dob||"";}}catch(e){}})();
 applyLang();
 </script>
 </body>
