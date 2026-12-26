@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>शादी कुण्डली मिलान — 36 गुण मिलान</title>
+<meta name="description" content="लड़का और लड़की की जन्म जानकारी डालो — अष्टकूट गुण मिलान, 36 में से कितने गुण मिले, जानो।">
+<meta property="og:title" content="💑 शादी कुण्डली मिलान">
+<meta property="og:description" content="36 गुणों में से कितने मिले? अपना कुण्डली मिलान करो और शेयर करो!">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;min-height:100dvh;
+    background:radial-gradient(90% 55% at 50% 0%,#be185d55,transparent),
+               linear-gradient(180deg,#2b0518,#5b0a2e 55%,#831843);}
+  .wrap{max-width:480px;margin:0 auto;padding:26px 18px 40px;text-align:center}
+  h1{font-size:36px;line-height:1.15;text-shadow:0 3px 0 #0006}
+  .sub{opacity:.92;margin:10px 0 20px;font-size:16px}
+  .card{background:#ffffff14;border:1.5px solid #ffffff33;border-radius:22px;padding:18px 16px;
+    backdrop-filter:blur(8px);box-shadow:0 14px 34px #0007;margin-bottom:16px;text-align:left}
+  .card h2{font-size:20px;text-align:center}
+  label{display:block;font-weight:700;font-size:14px;margin:12px 2px 6px}
+  input,select{width:100%;max-width:100%;min-width:0;font:inherit;font-size:17px;padding:12px 14px;
+    border-radius:14px;border:2px solid #ffffff44;background:#ffffffee;color:#3a0a1e;outline:none}
+  input[type="date"],input[type="time"]{-webkit-appearance:none;appearance:none;text-align:left}
+  .row{display:flex;gap:10px}.row>div{flex:1;min-width:0}
+  .bigBtn{width:100%;font:inherit;font-size:20px;font-weight:900;color:#5b0a2e;cursor:pointer;
+    background:linear-gradient(180deg,#ffd6e7,#ff8fb8);border:3px solid #be185d;border-radius:999px;
+    padding:14px;box-shadow:0 5px 0 #be185d}
+  .bigBtn:active{transform:translateY(3px);box-shadow:0 2px 0 #be185d}
+  #wait{display:none;padding:40px 10px}
+  #wait .heart{font-size:56px;animation:pulse 1s ease-in-out infinite;display:inline-block}
+  @keyframes pulse{50%{transform:scale(1.25)}}
+  #waitText{font-size:18px;font-weight:700;margin-top:12px}
+  #result{display:none;margin-top:20px}
+  #summaryCard{border-radius:22px;padding:24px 18px;color:#3a0a1e;
+    background:linear-gradient(160deg,#fff5f8,#ffd6e7 55%,#ffb3cd);box-shadow:0 14px 34px #0008}
+  #summaryCard .names{font-size:25px;font-weight:900;line-height:1.3}
+  #scoreBig{font-size:64px;font-weight:900;color:#be185d;line-height:1.1}
+  #summaryCard .verdict{font-size:20px;font-weight:900;margin:6px 0}
+  #summaryCard .line{font-size:15.5px;line-height:1.55;margin:8px 0}
+  .btnRow{display:flex;gap:10px;margin-top:16px}
+  .btnRow button{flex:1;font:inherit;font-weight:900;font-size:15px;border-radius:999px;padding:13px 6px;cursor:pointer;border:3px solid}
+  #fbBtn{background:#1877f2;color:#fff;border-color:#0d4fa8;box-shadow:0 4px 0 #0d4fa8}
+  #shareBtn{background:#25d366;color:#fff;border-color:#128c4a;box-shadow:0 4px 0 #128c4a}
+  #dlBtn{background:#fff;color:#5b0a2e;border-color:#f0a6c2;box-shadow:0 4px 0 #f0a6c2;width:100%;margin-top:10px;
+    font:inherit;font-weight:900;font-size:16px;border-radius:999px;padding:13px;cursor:pointer}
+  #moreBtn{margin-top:20px}
+  #details{display:none;margin-top:18px;text-align:left}
+  .detailCard{background:#fff8fb;color:#3a0a1e;border-radius:20px;padding:18px 16px;box-shadow:0 10px 26px #0007}
+  .detailCard h3{font-size:19px;margin-bottom:8px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:8px 6px;border-bottom:1px solid #f6c9da;text-align:left;vertical-align:top}
+  th{color:#be185d}
+  .note{font-size:12.5px;opacity:.8;margin-top:18px;line-height:1.55}
+  a{color:#ffd6e7;font-weight:800}
+  #langBar{margin-top:24px;display:flex;gap:10px;justify-content:center}
+  #langBar button{font:inherit;font-weight:800;padding:10px 22px;border-radius:999px;
+    border:2px solid #ffffff66;background:#ffffff14;color:#fff;cursor:pointer}
+  #langBar button.active{background:#ffd6e7;color:#5b0a2e;border-color:#ffd6e7}
+  .sparkle{position:fixed;pointer-events:none;animation:fall linear forwards;z-index:5}
+  @keyframes fall{to{transform:translateY(110dvh) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>💑 शादी कुण्डली मिलान</h1>
+  <p class="sub" id="subText">36 गुणों में से कितने मिले? दोनों की जानकारी डालो!</p>
+
+  <div id="formArea">
+    <div class="card">
+      <h2 id="boyTitle">🤵 लड़का</h2>
+      <label id="boyNameLabel">नाम</label>
+      <input id="boyName" type="text" placeholder="Mohit Ranjan">
+      <div class="row">
+        <div><label id="boyDobLabel">जन्म तिथि</label><input id="boyDob" type="date"></div>
+        <div><label id="boyTobLabel">जन्म समय</label><input id="boyTob" type="time"></div>
+      </div>
+      <label id="boyCityLabel">जन्म शहर</label>
+      <select id="boyCity"></select>
+    </div>
+    <div class="card">
+      <h2 id="girlTitle">👰 लड़की</h2>
+      <label id="girlNameLabel">नाम</label>
+      <input id="girlName" type="text" placeholder="Priya Sharma">
+      <div class="row">
+        <div><label id="girlDobLabel">जन्म तिथि</label><input id="girlDob" type="date"></div>
+        <div><label id="girlTobLabel">जन्म समय</label><input id="girlTob" type="time"></div>
+      </div>
+      <label id="girlCityLabel">जन्म शहर</label>
+      <select id="girlCity"></select>
+    </div>
+    <button class="bigBtn" id="goBtn">💑 गुण मिलान करो</button>
+    <div id="historyBox" style="margin-top:16px;text-align:left"></div>
+  </div>
+
+  <div id="wait"><div class="heart">💞</div><div id="waitText"></div></div>
+
+  <div id="result">
+    <div id="summaryCard"></div>
+    <div class="btnRow">
+      <button id="fbBtn">Facebook पर शेयर</button>
+      <button id="shareBtn">WhatsApp / Share</button>
+    </div>
+    <button id="dlBtn">⬇️ कार्ड फोटो डाउनलोड करो</button>
+    <button class="bigBtn" id="moreBtn">🔍 आठों कूट विस्तार से देखो</button>
+    <div id="details"></div>
+  </div>
+
+  <p class="note">गुण मिलान पारंपरिक अष्टकूट पद्धति से है — ये मनोरंजन और जानकारी के लिए है।
+  असली रिश्ता समझ, सम्मान और साथ से बनता है, अंकों से नहीं। ❤️<br>
+  <a href="./">✨ मेरा 2027</a> · <a href="kundli.html">🪐 मेरी कुण्डली</a> ·
+  <a href="https://rakshitranjansingh.github.io/Foodclash/">🍽️ Foodclash गेम</a></p>
+
+  <div id="langBar">
+    <button id="langHi">हिंदी</button>
+    <button id="langEn">English</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const D2R=Math.PI/180, norm=x=>((x%360)+360)%360;
+let lang=localStorage.getItem("merasaalLang")||"hi";
+const CITIES=[
+ ["Delhi",28.61,77.21],["Mumbai",19.08,72.88],["Kolkata",22.57,88.36],["Chennai",13.08,80.27],
+ ["Bengaluru",12.97,77.59],["Hyderabad",17.39,78.49],["Pune",18.52,73.86],["Ahmedabad",23.02,72.57],
+ ["Jaipur",26.91,75.79],["Lucknow",26.85,80.95],["Kanpur",26.45,80.33],["Patna",25.59,85.14],
+ ["Indore",22.72,75.86],["Bhopal",23.26,77.41],["Nagpur",21.15,79.09],["Surat",21.17,72.83],
+ ["Varanasi",25.32,82.99],["Agra",27.18,78.01],["Meerut",28.98,77.71],["Noida / Greater Noida",28.54,77.39],
+ ["Ghaziabad",28.67,77.45],["Faridabad",28.41,77.31],["Gurugram",28.46,77.03],["Chandigarh",30.73,76.78],
+ ["Dehradun",30.32,78.03],["Haridwar",29.95,78.16],["Amritsar",31.63,74.87],["Ludhiana",30.90,75.86],
+ ["Jodhpur",26.24,73.02],["Udaipur",24.59,73.71],["Raipur",21.25,81.63],["Ranchi",23.34,85.31],
+ ["Bhubaneswar",20.30,85.82],["Guwahati",26.14,91.74],["Kochi",9.93,76.27],["Thiruvananthapuram",8.52,76.94],
+ ["Coimbatore",11.02,76.96],["Madurai",9.93,78.12],["Mysuru",12.30,76.64],["Vijayawada",16.51,80.63],
+ ["Visakhapatnam",17.69,83.22],["Nashik",19.99,73.79],["Rajkot",22.30,70.80],["Vadodara",22.31,73.18],
+ ["Gaya",24.80,85.00],["Nawada",24.88,85.54],["Muzaffarpur",26.12,85.36],["Gorakhpur",26.76,83.37],
+ ["Prayagraj",25.44,81.85],["Jabalpur",23.18,79.99],["Gwalior",26.22,78.18],["Srinagar",34.08,74.80],
+ ["Jammu",32.73,74.87],["Shimla",31.10,77.17],["Panaji (Goa)",15.49,73.83],["Siliguri",26.73,88.40],["Durgapur",23.52,87.31],["Asansol",23.67,86.95],["Howrah",22.60,88.26],
+["Cuttack",20.46,85.88],["Rourkela",22.26,84.85],["Sambalpur",21.47,83.97],["Jamshedpur",22.80,86.20],
+["Dhanbad",23.80,86.43],["Bokaro",23.67,86.15],["Hazaribagh",23.99,85.36],["Deoghar",24.48,86.70],
+["Bhagalpur",25.24,87.01],["Purnia",25.78,87.48],["Darbhanga",26.15,85.90],["Chapra",25.78,84.73],
+["Arrah",25.56,84.67],["Bihar Sharif",25.20,85.52],["Begusarai",25.42,86.13],["Katihar",25.54,87.57],
+["Saharsa",25.88,86.60],["Motihari",26.65,84.92],["Bettiah",26.80,84.50],["Siwan",26.22,84.36],
+["Azamgarh",26.07,83.19],["Jaunpur",25.75,82.68],["Mirzapur",25.15,82.58],["Bareilly",28.37,79.43],
+["Moradabad",28.84,78.78],["Aligarh",27.88,78.09],["Mathura",27.49,77.67],["Saharanpur",29.97,77.55],
+["Muzaffarnagar",29.47,77.71],["Roorkee",29.85,77.89],["Haldwani",29.22,79.51],["Rudrapur",28.98,79.40],
+["Bathinda",30.21,74.95],["Patiala",30.34,76.39],["Jalandhar",31.33,75.58],["Ambala",30.38,76.78],
+["Karnal",29.69,76.99],["Panipat",29.39,76.96],["Rohtak",28.90,76.58],["Hisar",29.15,75.72],
+["Bikaner",28.02,73.31],["Ajmer",26.45,74.64],["Kota",25.21,75.86],["Alwar",27.55,76.63],
+["Bharatpur",27.22,77.49],["Sikar",27.61,75.14],["Pali",25.77,73.32],["Barmer",25.75,71.40],
+["Ujjain",23.18,75.79],["Ratlam",23.33,75.04],["Dewas",22.97,76.05],["Satna",24.60,80.83],
+["Rewa",24.54,81.30],["Sagar",23.84,78.74],["Chhindwara",22.06,78.94],["Bilaspur",22.08,82.14],
+["Durg",21.19,81.28],["Bhilai",21.21,81.38],["Korba",22.36,82.75],["Rajnandgaon",21.10,81.03],
+["Kolhapur",16.70,74.24],["Solapur",17.66,75.91],["Aurangabad (MH)",19.88,75.34],["Amravati",20.93,77.75],
+["Akola",20.71,77.01],["Latur",18.41,76.56],["Nanded",19.16,77.31],["Sangli",16.85,74.58],
+["Hubballi",15.36,75.12],["Belagavi",15.85,74.50],["Mangaluru",12.91,74.86],["Davanagere",14.46,75.92],
+["Ballari",15.14,76.92],["Shivamogga",13.93,75.57],["Tumakuru",13.34,77.10],["Udupi",13.34,74.75],
+["Salem",11.66,78.15],["Tiruchirappalli",10.79,78.70],["Vellore",12.92,79.13],["Erode",11.34,77.72],
+["Thanjavur",10.79,79.14],["Tirunelveli",8.71,77.76],["Puducherry",11.94,79.81],["Kozhikode",11.26,75.78],
+["Thrissur",10.53,76.21],["Kollam",8.89,76.61],["Palakkad",10.79,76.65],["Alappuzha",9.50,76.34],
+["Warangal",18.01,79.56],["Karimnagar",18.44,79.13],["Nizamabad",18.67,78.09],["Khammam",17.25,80.15],
+["Guntur",16.31,80.44],["Nellore",14.44,79.99],["Kurnool",15.83,78.04],["Rajahmundry",17.00,81.78],
+["Tirupati",13.63,79.42],["Anantapur",14.68,77.60],["Kadapa",14.47,78.82],["Kakinada",16.99,82.25],
+["Gandhinagar",23.22,72.65],["Bhavnagar",21.76,72.15],["Jamnagar",22.47,70.07],
+["Junagadh",21.52,70.46],["Anand",22.56,72.95],["Nadiad",22.69,72.86],["Morbi",22.82,70.83],
+["Agartala",23.83,91.28],["Imphal",24.82,93.95],["Shillong",25.58,91.89],["Aizawl",23.73,92.72],
+["Kohima",25.67,94.11],["Itanagar",27.10,93.62],["Gangtok",27.33,88.61],["Port Blair",11.62,92.73],
+["Other / Paas ka sheher (Delhi)",28.61,77.21]
+];
+
+$("boyCity").innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join("");
+$("girlCity").innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join("");
+const RASHI_HI=["मेष","वृषभ","मिथुन","कर्क","सिंह","कन्या","तुला","वृश्चिक","धनु","मकर","कुम्भ","मीन"];
+const RASHI_EN=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+const NAK=["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha",
+ "Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha",
+ "Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
+const rashiName=i=>lang==="en"?RASHI_EN[i]:RASHI_HI[i];
+/* ---- astronomy: low-precision planetary longitudes (Meeus-style elements) ---- */
+function julianDay(date){ return date.getTime()/86400000 + 2440587.5; }
+const ELEMENTS={ // a(AU), e, I(deg), L(deg), longPeri, longNode + rates per Julian century
+ mercury:[0.38709927,0.20563593,7.00497902,252.25032350,77.45779628,48.33076593,0.00000037,0.00001906,-0.00594749,149472.67411175,0.16047689,-0.12534081],
+ venus:[0.72333566,0.00677672,3.39467605,181.97909950,131.60246718,76.67984255,0.00000390,-0.00004107,-0.00078890,58517.81538729,0.00268329,-0.27769418],
+ earth:[1.00000261,0.01671123,-0.00001531,100.46457166,102.93768193,0.0,0.00000562,-0.00004392,-0.01294668,35999.37244981,0.32327364,0.0],
+ mars:[1.52371034,0.09339410,1.84969142,-4.55343205,-23.94362959,49.55953891,0.00001847,0.00007882,-0.00813131,19140.30268499,0.44441088,-0.29257343],
+ jupiter:[5.20288700,0.04838624,1.30439695,34.39644051,14.72847983,100.47390909,-0.00011607,-0.00013253,-0.00183714,3034.74612775,0.21252668,0.20469106],
+ saturn:[9.53667594,0.05386179,2.48599187,49.95424423,92.59887831,113.66242448,-0.00125060,-0.00050991,0.00193609,1222.49362201,-0.41897216,-0.28867794],
+};
+function helioXYZ(el,T){
+  const a=el[0]+el[6]*T, e=el[1]+el[7]*T, I=(el[2]+el[8]*T)*D2R,
+        L=norm(el[3]+el[9]*T), peri=el[4]+el[10]*T, node=(el[5]+el[11]*T)*D2R;
+  const w=(peri-(el[5]+el[11]*T))*D2R;
+  let M=norm(L-peri)*D2R, E=M+e*Math.sin(M);
+  for(let i=0;i<8;i++) E=E-(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+  const xp=a*(Math.cos(E)-e), yp=a*Math.sqrt(1-e*e)*Math.sin(E);
+  const cw=Math.cos(w),sw=Math.sin(w),cO=Math.cos(node),sO=Math.sin(node),cI=Math.cos(I),sI=Math.sin(I);
+  return [ (cw*cO-sw*sO*cI)*xp + (-sw*cO-cw*sO*cI)*yp,
+           (cw*sO+sw*cO*cI)*xp + (-sw*sO+cw*cO*cI)*yp,
+           (sw*sI)*xp + (cw*sI)*yp ];
+}
+function moonLongitude(T){
+  const L=norm(218.3164477+481267.88123421*T);
+  const D=norm(297.8501921+445267.1114034*T)*D2R;
+  const M=norm(357.5291092+35999.0502909*T)*D2R;
+  const Mp=norm(134.9633964+477198.8675055*T)*D2R;
+  const F=norm(93.2720950+483202.0175233*T)*D2R;
+  return norm(L + 6.289*Math.sin(Mp) + 1.274*Math.sin(2*D-Mp) + 0.658*Math.sin(2*D)
+    + 0.214*Math.sin(2*Mp) - 0.186*Math.sin(M) - 0.114*Math.sin(2*F));
+}
+function ayanamsa(date){
+  const y=date.getUTCFullYear()+(date.getUTCMonth())/12;
+  return 23.853 + 0.013969*(y-2000); // Lahiri approx
+}
+function planetLongitudes(date){ // sidereal longitudes
+  const jd=julianDay(date), T=(jd-2451545.0)/36525;
+  const earth=helioXYZ(ELEMENTS.earth,T);
+  const geo=el=>{const p=helioXYZ(el,T);
+    return norm(Math.atan2(p[1]-earth[1],p[0]-earth[0])/D2R);};
+  const sun=norm(Math.atan2(-earth[1],-earth[0])/D2R);
+  const rahu=norm(125.04452-1934.136261*T);
+  const trop={surya:sun,chandra:moonLongitude(T),mangal:geo(ELEMENTS.mars),
+    budh:geo(ELEMENTS.mercury),guru:geo(ELEMENTS.jupiter),shukra:geo(ELEMENTS.venus),
+    shani:geo(ELEMENTS.saturn),rahu:rahu,ketu:norm(rahu+180)};
+  const ay=ayanamsa(date), out={};
+  for(const k in trop) out[k]=norm(trop[k]-ay);
+  return out;
+}
+function ascendant(date,lat,lon){
+  const jd=julianDay(date), T=(jd-2451545.0)/36525;
+  let gmst=norm(280.46061837+360.98564736629*(jd-2451545)+0.000387933*T*T);
+  const lst=norm(gmst+lon)*D2R, eps=23.4393*D2R, phi=lat*D2R;
+  let asc=Math.atan2(Math.cos(lst),-(Math.sin(lst)*Math.cos(eps)+Math.tan(phi)*Math.sin(eps)))/D2R;
+  return norm(norm(asc)-ayanamsa(date));
+}
+const signOf=lon=>Math.floor(norm(lon)/30);
+
+
+/* ---- Ashtakoota tables ---- */
+const VARNA=[2,3,4,1,2,3,4,1,2,3,4,1]; // fire Kshatriya2, earth Vaishya3, air Shudra4, water Brahmin1 (lower=grtr)
+const VASHYA=[[0],[1],[2],[3,4],[4],[2],[5],[6],[0],[3,4],[5],[3,4]]; // simplified groups by sign
+const YONI=[0,1,2,3,3,4,5,2,5,6,6,7,8,9,8,9,10,10,4,11,12,11,13,0,13,7,1]; // per nakshatra animal id
+const YONI_ENEMY=[[0,8],[1,9],[2,10],[3,13],[4,12],[5,11],[6,7]];
+const GANA=[0,1,2,1,0,1,0,0,2,2,1,1,0,2,0,2,0,2,2,1,1,0,2,2,1,1,0]; // 0 dev,1 manushya,2 rakshasa
+const NADI=[0,1,2,2,1,0,0,1,2,2,1,0,0,1,2,2,1,0,0,1,2,2,1,0,0,1,2]; // 0 adi,1 madhya,2 antya
+const LORD=["mangal","shukra","budh","chandra","surya","budh","shukra","mangal","guru","shani","shani","guru"];
+const FRIEND={surya:["chandra","mangal","guru"],chandra:["surya","budh"],mangal:["surya","chandra","guru"],
+ budh:["surya","shukra"],guru:["surya","chandra","mangal"],shukra:["budh","shani"],shani:["budh","shukra"]};
+const ENEMY={surya:["shukra","shani"],chandra:[],mangal:["budh"],budh:["chandra"],
+ guru:["budh","shukra"],shukra:["surya","chandra"],shani:["surya","chandra","mangal"]};
+function relation(a,b){
+  if(a===b)return 2;
+  if(FRIEND[a].includes(b)&&FRIEND[b].includes(a))return 2;
+  if(ENEMY[a].includes(b)&&ENEMY[b].includes(a))return -2;
+  if(FRIEND[a].includes(b)||FRIEND[b].includes(a))return 1;
+  if(ENEMY[a].includes(b)||ENEMY[b].includes(a))return -1;
+  return 0;
+}
+function person(name,dob,tob,cityIdx){
+  const [y,m,d]=dob.split("-").map(Number),[hh,mm]=(tob||"12:00").split(":").map(Number);
+  const city=CITIES[cityIdx];
+  const birthUTC=new Date(Date.UTC(y,m-1,d,hh,mm)-5.5*3600000);
+  const lons=planetLongitudes(birthUTC);
+  const moon=lons.chandra;
+  return {name,dob,tob,cityName:city[0],moonSign:signOf(moon),
+          nak:Math.floor(norm(moon)/(360/27)),lons,
+          lagnaSign:signOf(ascendant(birthUTC,city[1],city[2]))};
+}
+function gunaMilan(boy,girl){
+  const en=lang==="en", rows=[];
+  const add=(hi,enName,got,max,noteHi,noteEn)=>rows.push({name:en?enName:hi,got,max,note:en?noteEn:noteHi});
+  // Varna 1
+  add("वर्ण","Varna",VARNA[boy.moonSign]<=VARNA[girl.moonSign]?1:0,1,
+      "आध्यात्मिक और स्वभाव की अनुकूलता","Spiritual and temperament compatibility");
+  // Vashya 2
+  const vb=VASHYA[boy.moonSign],vg=VASHYA[girl.moonSign];
+  add("वश्य","Vashya",vb.some(x=>vg.includes(x))?2:1,2,
+      "एक-दूसरे के प्रति आकर्षण और प्रभाव","Mutual attraction and influence");
+  // Tara 3
+  const tara=(from,to)=>{const n=((to-from+27)%27)+1;return [2,4,6,8,9].includes(n%9===0?9:n%9)?1.5:0;};
+  add("तारा","Tara",tara(girl.nak,boy.nak)+tara(boy.nak,girl.nak),3,
+      "भाग्य और स्वास्थ्य की अनुकूलता","Fortune and health compatibility");
+  // Yoni 4
+  const yb=YONI[boy.nak],yg=YONI[girl.nak];
+  const yoniEnemy=YONI_ENEMY.some(([a,b])=>(a===yb&&b===yg)||(a===yg&&b===yb));
+  add("योनि","Yoni",yb===yg?4:yoniEnemy?0:2,4,
+      "शारीरिक और स्वभावगत अनुकूलता","Physical and instinctive compatibility");
+  // Graha Maitri 5
+  const rel=relation(LORD[boy.moonSign],LORD[girl.moonSign]);
+  add("ग्रह मैत्री","Graha Maitri",rel===2?5:rel===1?4:rel===0?3:rel===-1?1:0,5,
+      "मानसिक अनुकूलता और दोस्ती","Mental compatibility and friendship");
+  // Gana 6
+  const gb=GANA[boy.nak],gg=GANA[girl.nak];
+  add("गण","Gana",gb===gg?6:(gb!==2&&gg!==2)?5:(gb===2&&gg!==2)?1:0,6,
+      "स्वभाव और व्यवहार की अनुकूलता","Temperament and behaviour compatibility");
+  // Bhakoot 7
+  const dist=((girl.moonSign-boy.moonSign+12)%12)+1;
+  const badBhakoot=[2,12,5,9,6,8].includes(dist);
+  add("भकूट","Bhakoot",badBhakoot?0:7,7,
+      "प्रेम, संतान और समृद्धि की अनुकूलता","Love, children and prosperity compatibility");
+  // Nadi 8
+  add("नाड़ी","Nadi",NADI[boy.nak]!==NADI[girl.nak]?8:0,8,
+      "स्वास्थ्य और वंश की अनुकूलता","Health and progeny compatibility");
+  const total=rows.reduce((a,r)=>a+r.got,0);
+  return {rows,total};
+}
+let current=null;
+const STR={
+ hi:{sub:"36 गुणों में से कितने मिले? दोनों की जानकारी डालो!",boy:"🤵 लड़का",girl:"👰 लड़की",
+     name:"नाम",dob:"जन्म तिथि",tob:"जन्म समय",city:"जन्म शहर",go:"💑 गुण मिलान करो",
+     fb:"Facebook पर शेयर",share:"WhatsApp / Share",dl:"⬇️ कार्ड फोटो डाउनलोड करो",
+     more:"🔍 आठों कूट विस्तार से देखो",
+     wait:["दोनों की कुण्डली देख रहे हैं…","चन्द्र राशि मिला रहे हैं…","36 गुण गिन रहे हैं…"]},
+ en:{sub:"How many of the 36 gunas match? Enter both details!",boy:"🤵 Boy",girl:"👰 Girl",
+     name:"Name",dob:"Date of birth",tob:"Time of birth",city:"Birth city",go:"💑 Match Kundlis",
+     fb:"Share on Facebook",share:"WhatsApp / Share",dl:"⬇️ Download card photo",
+     more:"🔍 See all 8 kootas in detail",
+     wait:["Reading both kundlis…","Matching Moon signs…","Counting the 36 gunas…"]},
+};
+function applyLang(){
+  const s=STR[lang];
+  $("subText").textContent=s.sub;$("boyTitle").textContent=s.boy;$("girlTitle").textContent=s.girl;
+  for(const p of["boy","girl"]){
+    $(p+"NameLabel").textContent=s.name;$(p+"DobLabel").textContent=s.dob;
+    $(p+"TobLabel").textContent=s.tob;$(p+"CityLabel").textContent=s.city;
+  }
+  $("goBtn").textContent=s.go;$("fbBtn").textContent=s.fb;$("shareBtn").textContent=s.share;
+  $("dlBtn").textContent=s.dl;$("moreBtn").textContent=s.more;
+  $("langHi").classList.toggle("active",lang==="hi");
+  $("langEn").classList.toggle("active",lang==="en");
+  localStorage.setItem("merasaalLang",lang);
+  renderHistory();
+  if(current)renderAll();
+}
+$("langHi").onclick=()=>{lang="hi";applyLang();};
+$("langEn").onclick=()=>{lang="en";applyLang();};
+
+function verdict(total){
+  const en=lang==="en";
+  if(total>=32)return en?"Excellent match! 🌟":"उत्तम मिलान! 🌟";
+  if(total>=27)return en?"Very good match 💖":"बहुत अच्छा मिलान 💖";
+  if(total>=21)return en?"Good match 💞":"अच्छा मिलान 💞";
+  if(total>=18)return en?"Acceptable match 💗":"स्वीकार्य मिलान 💗";
+  return en?"Below the traditional mark — love and understanding matter most ❤️"
+           :"पारंपरिक अंक से कम — प्रेम और समझ सबसे बड़ी बात है ❤️";
+}
+function calculate(){
+  const bn=$("boyName").value.trim(),gn=$("girlName").value.trim();
+  if(!bn||!gn){alert(lang==="en"?"Please write both names 🙂":"दोनों के नाम लिखो 🙂");return;}
+  if(!$("boyDob").value||!$("girlDob").value){
+    alert(lang==="en"?"Please choose both dates of birth 🙂":"दोनों की जन्म तिथि चुनो 🙂");return;}
+  const boy=person(bn,$("boyDob").value,$("boyTob").value,+$("boyCity").value);
+  const girl=person(gn,$("girlDob").value,$("girlTob").value,+$("girlCity").value);
+  const {rows,total}=gunaMilan(boy,girl);
+  current={boy,girl,rows,total};
+  saveHistory();
+  $("formArea").style.display="none";$("result").style.display="none";$("wait").style.display="block";
+  const msgs=STR[lang].wait;let i=0;$("waitText").textContent=msgs[0];
+  const iv=setInterval(()=>{i++;if(i<msgs.length)$("waitText").textContent=msgs[i];},900);
+  setTimeout(()=>{clearInterval(iv);$("wait").style.display="none";renderAll();
+    $("result").style.display="block";$("result").scrollIntoView({behavior:"smooth"});sparkle();},2800);
+}
+function renderAll(){
+  const {boy,girl,rows,total}=current,en=lang==="en";
+  const best=[...rows].sort((a,b)=>(b.got/b.max)-(a.got/a.max))[0];
+  $("summaryCard").innerHTML=`
+    <div class="names">💑 ${boy.name} ❤️ ${girl.name}</div>
+    <div id="scoreBig">${total}<span style="font-size:28px">/36</span></div>
+    <div class="verdict">${verdict(total)}</div>
+    <p class="line">${en
+      ?`${boy.name}: <b>${rashiName(boy.moonSign)} Rashi</b>, ${NAK[boy.nak]} Nakshatra<br>
+        ${girl.name}: <b>${rashiName(girl.moonSign)} Rashi</b>, ${NAK[girl.nak]} Nakshatra`
+      :`${boy.name}: <b>${rashiName(boy.moonSign)} राशि</b>, ${NAK[boy.nak]} नक्षत्र<br>
+        ${girl.name}: <b>${rashiName(girl.moonSign)} राशि</b>, ${NAK[girl.nak]} नक्षत्र`}</p>
+    <p class="line">🌟 ${en?`Strongest area: <b>${best.name}</b> (${best.got}/${best.max}) — ${best.note}.`
+      :`सबसे मज़बूत पक्ष: <b>${best.name}</b> (${best.got}/${best.max}) — ${best.note}।`}</p>
+    <p class="line">${en?"Traditionally 18+ is considered acceptable, 27+ very good."
+      :"परंपरा में 18 से ऊपर स्वीकार्य और 27 से ऊपर बहुत अच्छा माना जाता है।"}</p>`;
+  $("details").innerHTML=`<div class="detailCard">
+    <h3>📋 ${en?"Ashtakoota in detail":"अष्टकूट विस्तार से"}</h3>
+    <table><tr><th>${en?"Koota":"कूट"}</th><th>${en?"Score":"अंक"}</th><th>${en?"Meaning":"अर्थ"}</th></tr>
+    ${rows.map(r=>`<tr><td><b>${r.name}</b></td><td>${r.got}/${r.max}</td><td>${r.note}</td></tr>`).join("")}
+    <tr><td><b>${en?"Total":"कुल"}</b></td><td><b>${total}/36</b></td><td>${verdict(total)}</td></tr>
+    </table>
+    <p style="margin-top:12px;font-size:15px;line-height:1.55">${en
+      ?"A high score is a good sign in tradition, but a lower score is not a verdict on your relationship. Many happy couples score below 18 — understanding, respect and effort decide a marriage, not numbers."
+      :"अधिक अंक परंपरा में शुभ संकेत है, लेकिन कम अंक तुम्हारे रिश्ते का फैसला नहीं है। कई सुखी जोड़े 18 से कम पर भी हैं — शादी समझ, सम्मान और प्रयास से बनती है, अंकों से नहीं।"}</p>
+  </div>`;
+}
+function sparkle(){
+  for(let i=0;i<36;i++){
+    const s=document.createElement("div");s.className="sparkle";
+    s.textContent=["💖","✨","💞","⭐"][i%4];
+    s.style.left=Math.random()*100+"vw";s.style.top="-40px";
+    s.style.fontSize=(16+Math.random()*20)+"px";
+    s.style.animationDuration=(2+Math.random()*2.5)+"s";
+    document.body.appendChild(s);setTimeout(()=>s.remove(),4800);
+  }
+}
+function shareText(){
+  if(!current)return "";
+  const {boy,girl,total}=current;
+  return `💑 शादी कुण्डली मिलान 💑\n${boy.name} ❤️ ${girl.name} — ${total}/36 गुण\n${verdict(total)}\nतुम भी अपना मिलान करो!`;
+}
+function makeCardCanvas(){
+  const {boy,girl,total}=current;
+  const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;
+  const x=cv.getContext("2d");
+  const g=x.createLinearGradient(0,0,1080,1350);
+  g.addColorStop(0,"#fff5f8");g.addColorStop(.55,"#ffd6e7");g.addColorStop(1,"#ffb3cd");
+  x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  x.textAlign="center";x.fillStyle="#3a0a1e";
+  x.font="700 46px system-ui";x.fillText("💑 शादी कुण्डली मिलान 💑",540,120);
+  x.font="900 64px system-ui";
+  x.fillText(boy.name,540,250);x.fillText("❤️",540,340);x.fillText(girl.name,540,450);
+  x.fillStyle="#be185d";x.font="900 150px system-ui";
+  x.fillText(total+"/36",540,650);
+  x.fillStyle="#3a0a1e";x.font="900 48px system-ui";
+  x.fillText(verdict(total),540,760);
+  x.font="42px system-ui";
+  x.fillText(`${rashiName(boy.moonSign)} राशि · ${NAK[boy.nak]}`,540,880);
+  x.fillText(`${rashiName(girl.moonSign)} राशि · ${NAK[girl.nak]}`,540,960);
+  x.font="700 40px system-ui";x.fillStyle="#831843";
+  x.fillText("तुम भी अपना मिलान करो — merasaal.in",540,1180);
+  return cv;
+}
+function downloadCard(){
+  if(!current)return;
+  const a=document.createElement("a");a.download="kundli-milan.png";
+  a.href=makeCardCanvas().toDataURL("image/png");a.click();
+}
+async function shareCardImage(){
+  const blob=await new Promise(r=>makeCardCanvas().toBlob(r,"image/png"));
+  const file=new File([blob],"kundli-milan.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:"शादी कुण्डली मिलान",
+      text:shareText()+"\n"+location.href});return true;}catch(e){return false;}
+  }
+  return false;
+}
+$("goBtn").onclick=calculate;
+$("dlBtn").onclick=downloadCard;
+$("moreBtn").onclick=()=>{
+  const d=$("details"),open=d.style.display==="block";
+  d.style.display=open?"none":"block";
+  if(!open)d.scrollIntoView({behavior:"smooth"});
+};
+$("fbBtn").onclick=async()=>{
+  if(await shareCardImage())return;
+  downloadCard();
+  window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}&quote=${encodeURIComponent(shareText())}`,"_blank");
+};
+$("shareBtn").onclick=async()=>{
+  if(await shareCardImage())return;
+  const text=shareText()+"\n"+location.href;
+  if(navigator.share){try{await navigator.share({title:"शादी कुण्डली मिलान",text,url:location.href});}catch(e){}}
+  else window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+};
+/* ---- localStorage history ---- */
+function saveHistory(){
+  try{
+    const entry={boyName:$("boyName").value,boyDob:$("boyDob").value,boyTob:$("boyTob").value,
+      boyCity:CITIES[+$("boyCity").value][0],girlName:$("girlName").value,
+      girlDob:$("girlDob").value,girlTob:$("girlTob").value,
+      girlCity:CITIES[+$("girlCity").value][0],total:current.total};
+    let h=JSON.parse(localStorage.getItem("merasaalMatchHistory")||"[]");
+    h=h.filter(x=>!(x.boyName===entry.boyName&&x.girlName===entry.girlName&&x.boyDob===entry.boyDob));
+    h.unshift(entry);h=h.slice(0,8);
+    localStorage.setItem("merasaalMatchHistory",JSON.stringify(h));
+    localStorage.setItem("merasaalMatchLast",JSON.stringify(entry));
+  }catch(e){}
+  renderHistory();
+}
+function renderHistory(){
+  let h=[];try{h=JSON.parse(localStorage.getItem("merasaalMatchHistory")||"[]");}catch(e){}
+  const box=$("historyBox");if(!box)return;
+  if(!h.length){box.innerHTML="";return;}
+  box.innerHTML=`<div style="font-weight:800;font-size:14px;margin-bottom:8px">🕘 ${lang==="en"?"Saved matches (tap to refill)":"सहेजे हुए मिलान (टैप करके फिर भरो)"}</div>`+
+    h.map((x,i)=>`<button data-h="${i}" style="display:block;width:100%;text-align:left;font:inherit;
+      background:#ffffff1f;color:#fff;border:1.5px solid #ffffff44;border-radius:12px;
+      padding:10px 12px;margin-bottom:8px;cursor:pointer">
+      <b>${x.boyName} ❤️ ${x.girlName}</b> · ${x.total}/36</button>`).join("");
+  box.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{
+    const x=h[+b.dataset.h];
+    $("boyName").value=x.boyName;$("boyDob").value=x.boyDob;$("boyTob").value=x.boyTob||"";
+    $("girlName").value=x.girlName;$("girlDob").value=x.girlDob;$("girlTob").value=x.girlTob||"";
+    const bi=CITIES.findIndex(c=>c[0]===x.boyCity);if(bi>=0)$("boyCity").value=bi;
+    const gi=CITIES.findIndex(c=>c[0]===x.girlCity);if(gi>=0)$("girlCity").value=gi;
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+}
+(function restoreLast(){
+  try{
+    const x=JSON.parse(localStorage.getItem("merasaalMatchLast")||"null");
+    if(x){
+      $("boyName").value=x.boyName||"";$("boyDob").value=x.boyDob||"";$("boyTob").value=x.boyTob||"";
+      $("girlName").value=x.girlName||"";$("girlDob").value=x.girlDob||"";$("girlTob").value=x.girlTob||"";
+      const bi=CITIES.findIndex(c=>c[0]===x.boyCity);if(bi>=0)$("boyCity").value=bi;
+      const gi=CITIES.findIndex(c=>c[0]===x.girlCity);if(gi>=0)$("girlCity").value=gi;
+    }
+  }catch(e){}
+})();
+applyLang();
+</script>
+</body>
+</html>

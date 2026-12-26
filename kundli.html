@@ -88,6 +88,7 @@
     <label for="city" id="cityLabel">जन्म शहर</label>
     <select id="city"></select>
     <button class="bigBtn" id="goBtn">🪐 मेरी कुण्डली बनाओ</button>
+    <div id="historyBox" style="margin-top:16px;text-align:left"></div>
   </div>
 
   <div id="wait">
@@ -135,7 +136,37 @@ const CITIES=[
  ["Visakhapatnam",17.69,83.22],["Nashik",19.99,73.79],["Rajkot",22.30,70.80],["Vadodara",22.31,73.18],
  ["Gaya",24.80,85.00],["Nawada",24.88,85.54],["Muzaffarpur",26.12,85.36],["Gorakhpur",26.76,83.37],
  ["Prayagraj",25.44,81.85],["Jabalpur",23.18,79.99],["Gwalior",26.22,78.18],["Srinagar",34.08,74.80],
- ["Jammu",32.73,74.87],["Shimla",31.10,77.17],["Panaji (Goa)",15.49,73.83],["Other / Paas ka sheher (Delhi)",28.61,77.21]
+ ["Jammu",32.73,74.87],["Shimla",31.10,77.17],["Panaji (Goa)",15.49,73.83],["Siliguri",26.73,88.40],["Durgapur",23.52,87.31],["Asansol",23.67,86.95],["Howrah",22.60,88.26],
+["Cuttack",20.46,85.88],["Rourkela",22.26,84.85],["Sambalpur",21.47,83.97],["Jamshedpur",22.80,86.20],
+["Dhanbad",23.80,86.43],["Bokaro",23.67,86.15],["Hazaribagh",23.99,85.36],["Deoghar",24.48,86.70],
+["Bhagalpur",25.24,87.01],["Purnia",25.78,87.48],["Darbhanga",26.15,85.90],["Chapra",25.78,84.73],
+["Arrah",25.56,84.67],["Bihar Sharif",25.20,85.52],["Begusarai",25.42,86.13],["Katihar",25.54,87.57],
+["Saharsa",25.88,86.60],["Motihari",26.65,84.92],["Bettiah",26.80,84.50],["Siwan",26.22,84.36],
+["Azamgarh",26.07,83.19],["Jaunpur",25.75,82.68],["Mirzapur",25.15,82.58],["Bareilly",28.37,79.43],
+["Moradabad",28.84,78.78],["Aligarh",27.88,78.09],["Mathura",27.49,77.67],["Saharanpur",29.97,77.55],
+["Muzaffarnagar",29.47,77.71],["Roorkee",29.85,77.89],["Haldwani",29.22,79.51],["Rudrapur",28.98,79.40],
+["Bathinda",30.21,74.95],["Patiala",30.34,76.39],["Jalandhar",31.33,75.58],["Ambala",30.38,76.78],
+["Karnal",29.69,76.99],["Panipat",29.39,76.96],["Rohtak",28.90,76.58],["Hisar",29.15,75.72],
+["Bikaner",28.02,73.31],["Ajmer",26.45,74.64],["Kota",25.21,75.86],["Alwar",27.55,76.63],
+["Bharatpur",27.22,77.49],["Sikar",27.61,75.14],["Pali",25.77,73.32],["Barmer",25.75,71.40],
+["Ujjain",23.18,75.79],["Ratlam",23.33,75.04],["Dewas",22.97,76.05],["Satna",24.60,80.83],
+["Rewa",24.54,81.30],["Sagar",23.84,78.74],["Chhindwara",22.06,78.94],["Bilaspur",22.08,82.14],
+["Durg",21.19,81.28],["Bhilai",21.21,81.38],["Korba",22.36,82.75],["Rajnandgaon",21.10,81.03],
+["Kolhapur",16.70,74.24],["Solapur",17.66,75.91],["Aurangabad (MH)",19.88,75.34],["Amravati",20.93,77.75],
+["Akola",20.71,77.01],["Latur",18.41,76.56],["Nanded",19.16,77.31],["Sangli",16.85,74.58],
+["Hubballi",15.36,75.12],["Belagavi",15.85,74.50],["Mangaluru",12.91,74.86],["Davanagere",14.46,75.92],
+["Ballari",15.14,76.92],["Shivamogga",13.93,75.57],["Tumakuru",13.34,77.10],["Udupi",13.34,74.75],
+["Salem",11.66,78.15],["Tiruchirappalli",10.79,78.70],["Vellore",12.92,79.13],["Erode",11.34,77.72],
+["Thanjavur",10.79,79.14],["Tirunelveli",8.71,77.76],["Puducherry",11.94,79.81],["Kozhikode",11.26,75.78],
+["Thrissur",10.53,76.21],["Kollam",8.89,76.61],["Palakkad",10.79,76.65],["Alappuzha",9.50,76.34],
+["Warangal",18.01,79.56],["Karimnagar",18.44,79.13],["Nizamabad",18.67,78.09],["Khammam",17.25,80.15],
+["Guntur",16.31,80.44],["Nellore",14.44,79.99],["Kurnool",15.83,78.04],["Rajahmundry",17.00,81.78],
+["Tirupati",13.63,79.42],["Anantapur",14.68,77.60],["Kadapa",14.47,78.82],["Kakinada",16.99,82.25],
+["Gandhinagar",23.22,72.65],["Bhavnagar",21.76,72.15],["Jamnagar",22.47,70.07],
+["Junagadh",21.52,70.46],["Anand",22.56,72.95],["Nadiad",22.69,72.86],["Morbi",22.82,70.83],
+["Agartala",23.83,91.28],["Imphal",24.82,93.95],["Shillong",25.58,91.89],["Aizawl",23.73,92.72],
+["Kohima",25.67,94.11],["Itanagar",27.10,93.62],["Gangtok",27.33,88.61],["Port Blair",11.62,92.73],
+["Other / Paas ka sheher (Delhi)",28.61,77.21]
 ];
 $("city").innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join("");
 
@@ -308,6 +339,8 @@ function calculate(){
   const transitMid=planetLongitudes(y2027);
   current={name,city:city[0],lons,lagnaLon,lagnaSign,moonSign,dasha,mahaNow,antarNow,
            maha27,antar27,transit,transitMid,birthUTC};
+  saveHistory({name,dob,tob,cityName:city[0],
+    summary:`${rashiName(lagnaSign)} लग्न · ${rashiName(moonSign)} राशि · ${NAK[dasha.nakIdx]}`});
   // waiting hook
   $("formCard").style.display="none";$("result").style.display="none";$("wait").style.display="block";
   const msgs=STR[lang].wait; let i=0; $("waitText").textContent=msgs[0];
@@ -541,6 +574,43 @@ function wrap(x,text,cx,y,maxW,lh){
   }
   x.fillText(line,cx,y);
 }
+
+function saveHistory(entry){
+  try{
+    let h=JSON.parse(localStorage.getItem("merasaalHistory")||"[]");
+    h=h.filter(x=>!(x.name===entry.name&&x.dob===entry.dob&&x.tob===entry.tob));
+    h.unshift(entry); h=h.slice(0,8);
+    localStorage.setItem("merasaalHistory",JSON.stringify(h));
+    localStorage.setItem("merasaalLast",JSON.stringify(entry));
+  }catch(e){}
+  renderHistory();
+}
+function renderHistory(){
+  let h=[]; try{h=JSON.parse(localStorage.getItem("merasaalHistory")||"[]");}catch(e){}
+  const box=$("historyBox"); if(!box)return;
+  if(!h.length){box.innerHTML="";return;}
+  box.innerHTML=`<div style="font-weight:800;font-size:14px;margin-bottom:8px">🕘 ${lang==="en"?"Your saved kundlis (tap to refill)":"तुम्हारी सहेजी कुण्डलियाँ (टैप करके फिर भरो)"}</div>`+
+    h.map((x,i)=>`<button data-h="${i}" style="display:block;width:100%;text-align:left;font:inherit;
+      background:#ffffff1f;color:#fff;border:1.5px solid #ffffff44;border-radius:12px;
+      padding:10px 12px;margin-bottom:8px;cursor:pointer">
+      <b>${x.name}</b> · ${x.dob} ${x.tob||""} · ${x.cityName||""}
+      ${x.summary?`<br><span style="opacity:.85;font-size:13px">${x.summary}</span>`:""}</button>`).join("");
+  box.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{
+    const x=h[+b.dataset.h];
+    $("name").value=x.name;$("dob").value=x.dob;$("tob").value=x.tob||"";
+    const ci=CITIES.findIndex(c=>c[0]===x.cityName); if(ci>=0)$("city").value=ci;
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+}
+(function restoreLast(){
+  try{
+    const x=JSON.parse(localStorage.getItem("merasaalLast")||"null");
+    if(x){$("name").value=x.name||"";$("dob").value=x.dob||"";$("tob").value=x.tob||"";
+      const ci=CITIES.findIndex(c=>c[0]===x.cityName); if(ci>=0)$("city").value=ci;}
+  }catch(e){}
+  renderHistory();
+})();
+
 applyLang();
 </script>
 </body>
