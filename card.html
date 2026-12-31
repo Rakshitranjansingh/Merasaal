@@ -19,7 +19,7 @@ a{color:#fbbf24}
 <option value="2">May your home be filled with peace and your heart with hope.</option>
 <option value="3">Wishing you long life, good health and happy living.</option>
 </select>
-<br><canvas id="cv" width="1080" height="1350"></canvas><br>
+<br><label style="display:block;margin:8px 0;opacity:.9">📷 Add your photo (optional)<br><input id="photo" type="file" accept="image/*"></label><canvas id="cv" width="1080" height="1350"></canvas><br>
 <button id="shuffleBtn" style="background:#334155;color:#fff">🔀 New Message</button><br>
 <button id="shareBtn">Share Card</button><br>
 <button id="dlBtn">Download Card</button>
@@ -42,7 +42,13 @@ function draw(){
  ctx.shadowBlur=0;
  ctx.fillStyle='rgba(232,196,118,.9)';ctx.font='34px system-ui';
  ctx.fillText('🎁 Surprise: merasaal.in/surprise.html',540,1265);
+ if(userPhoto){const cx=880,cy=1080,r=130;ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.clip();
+ const sc=Math.max(2*r/userPhoto.width,2*r/userPhoto.height);
+ ctx.drawImage(userPhoto,cx-userPhoto.width*sc/2,cy-userPhoto.height*sc/2,userPhoto.width*sc,userPhoto.height*sc);ctx.restore();
+ ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.strokeStyle='#e8c476';ctx.lineWidth=6;ctx.stroke();}
 }
+let userPhoto=null;
+document.getElementById('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{userPhoto=img;draw();};img.src=URL.createObjectURL(f);});
 document.getElementById('name').addEventListener('input',draw);
 window.msgIdx=Math.floor(Math.random()*MSGS.length);
 document.getElementById('msg').addEventListener('change',()=>{window.msgIdx=+document.getElementById('msg').value;draw();});
