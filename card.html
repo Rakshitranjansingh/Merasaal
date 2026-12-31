@@ -13,14 +13,8 @@ a{color:#fbbf24}
 <h1>🪔 New Year Card 2027</h1>
 <div class="sub">Apna naam likho, sundar card banao aur WhatsApp par share karo ✨</div>
 <input id="name" placeholder="Your name" autocomplete="name">
-<select id="msg">
-<option value="0">Wishing you good health, peace and happiness in 2027.</option>
-<option value="1">May this year bless you with strength, joy and success.</option>
-<option value="2">May your home be filled with peace and your heart with hope.</option>
-<option value="3">Wishing you long life, good health and happy living.</option>
-</select>
+
 <br><label style="display:block;margin:8px 0;opacity:.9">📷 Add your photo (optional)<br><input id="photo" type="file" accept="image/*"></label><canvas id="cv" width="1080" height="1350"></canvas><br>
-<button id="shuffleBtn" style="background:#334155;color:#fff">🔀 New Message</button><br>
 <button id="shareBtn">Share Card</button><br>
 <textarea id="caption" rows="4" style="width:min(92vw,420px);border-radius:12px;padding:12px;box-sizing:border-box" readonly></textarea><br>
 <button id="copyBtn" style="background:#334155;color:#fff">Copy Caption</button><br>
@@ -53,12 +47,10 @@ let userPhoto=null;
 document.getElementById('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{userPhoto=img;draw();};img.src=URL.createObjectURL(f);});
 document.getElementById('name').addEventListener('input',()=>{draw();updateCaption();});
 window.msgIdx=Math.floor(Math.random()*MSGS.length);
-document.getElementById('msg').addEventListener('change',()=>{window.msgIdx=+document.getElementById('msg').value;draw();});
 draw();
 function updateCaption(){document.getElementById('caption').value=shareText();}
 function shareText(){const name=document.getElementById('name').value.trim()||'Your Name';
  return MSGS[window.msgIdx||0]+'\n— '+name+'\n🎁 Surprise: https://merasaal.in/surprise.html\nhttps://merasaal.in/card.html';}
-document.getElementById('shuffleBtn').onclick=()=>{window.msgIdx=Math.floor(Math.random()*MSGS.length);draw();updateCaption();};
 document.getElementById('dlBtn').onclick=()=>{const a=document.createElement('a');a.download='new-year-2027-card.png';a.href=cv.toDataURL('image/png');a.click();};
 document.getElementById('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(shareText());document.getElementById('copyBtn').textContent='Caption Copied ✓';}catch(e){document.getElementById('caption').select();document.execCommand('copy');}};
 document.getElementById('shareBtn').onclick=async()=>{
