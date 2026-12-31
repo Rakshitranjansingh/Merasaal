@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New Year Card 2027 — MeraSaal</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#0a1230;color:#fff;text-align:center;padding:20px}
+h1{font-size:26px;margin:8px 0 4px}.sub{opacity:.85;margin-bottom:16px}
+input,select{width:min(92vw,420px);padding:14px;border-radius:12px;border:1px solid #334155;font-size:17px;margin:6px 0;box-sizing:border-box}
+button{width:min(92vw,420px);padding:15px;border:none;border-radius:999px;font-size:17px;font-weight:800;margin:8px 0;cursor:pointer}
+#shareBtn{background:#16a34a;color:#fff}#dlBtn{background:#1e293b;color:#fff}
+canvas{width:min(92vw,420px);border-radius:16px;margin:14px 0;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+a{color:#fbbf24}
+</style></head><body>
+<h1>🪔 New Year Card 2027</h1>
+<div class="sub">Apna naam likho, sundar card banao aur WhatsApp par share karo ✨</div>
+<input id="name" placeholder="Your name" autocomplete="name">
+<select id="msg">
+<option value="0">Wishing you good health, peace and happiness in 2027.</option>
+<option value="1">May this year bless you with strength, joy and success.</option>
+<option value="2">May your home be filled with peace and your heart with hope.</option>
+<option value="3">Wishing you long life, good health and happy living.</option>
+</select>
+<br><canvas id="cv" width="1080" height="1350"></canvas><br>
+<button id="shareBtn">Share Card</button><br>
+<button id="dlBtn">Download Card</button>
+<p><a href="index.html">← MeraSaal home</a></p>
+<script>
+const MSGS=[
+"Wishing you and your family a very Happy New Year 2027. May this year bless you with good health, peace of mind, and happiness in every moment.",
+"May the new year bring you strength in difficult times, joy in simple moments, and success in all that you do. Happy New Year!",
+"May 2027 be kind to you — may your home be filled with peace, your heart with hope, and your life with happiness.",
+"Wishing you long life, good health, and a happy, peaceful living in the year ahead. Happy New Year!"];
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+function wrap(text,x,y,maxW,lh){const words=text.split(' ');let line='';for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,y);y+=lh;line=w;}else line=t;}if(line)ctx.fillText(line,x,y);return y;}
+function draw(){
+ const name=document.getElementById('name').value.trim()||'Your Name';
+ const msg=MSGS[+document.getElementById('msg').value];
+ const g=ctx.createRadialGradient(540,300,50,540,675,900);
+ g.addColorStop(0,'#16265e');g.addColorStop(1,'#060d2b');
+ ctx.fillStyle=g;ctx.fillRect(0,0,1080,1350);
+ ctx.strokeStyle='rgba(212,175,55,.8)';ctx.lineWidth=3;ctx.strokeRect(36,36,1008,1278);
+ ctx.textAlign='center';
+ ctx.font='150px serif';ctx.fillText('🪔',540,300);
+ ctx.fillStyle='#e8c476';ctx.font='92px Georgia,serif';
+ ctx.fillText('Happy New Year',540,470);
+ ctx.font='84px Georgia,serif';ctx.fillText('2027',540,575);
+ ctx.font='52px Georgia,serif';
+ ctx.fillText('सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः',540,700);
+ ctx.fillStyle='#d8c49a';ctx.font='italic 36px Georgia,serif';
+ ctx.fillText('May all be happy, may all be free from illness.',540,760);
+ ctx.fillStyle='#f1f5f9';ctx.font='italic 42px Georgia,serif';
+ wrap(msg,540,880,860,58);
+ ctx.fillStyle='#e8c476';ctx.font='italic 76px "Brush Script MT",cursive';
+ ctx.fillText('— '+name,540,1180);
+ ctx.fillStyle='rgba(232,196,118,.85)';ctx.font='34px system-ui';
+ ctx.fillText('merasaal.in',540,1270);
+}
+document.getElementById('name').addEventListener('input',draw);
+document.getElementById('msg').addEventListener('change',draw);
+draw();
+function shareText(){const name=document.getElementById('name').value.trim()||'Your Name';
+ return MSGS[+document.getElementById('msg').value]+'\n— '+name+'\nhttps://merasaal.in/card.html';}
+document.getElementById('dlBtn').onclick=()=>{const a=document.createElement('a');a.download='new-year-2027-card.png';a.href=cv.toDataURL('image/png');a.click();};
+document.getElementById('shareBtn').onclick=async()=>{
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+ const file=new File([blob],'new-year-2027-card.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({files:[file],title:'Happy New Year 2027',text:shareText()});return;}catch(e){}
+ }
+ window.open('https://wa.me/?text='+encodeURIComponent(shareText()),'_blank');
+};
+</script></body></html>
